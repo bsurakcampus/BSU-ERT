@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7C0A3A">
+<title>Emergency Protocol Portal — Bath Spa University RAK Campus</title>
+<meta name="description" content="Emergency response protocols for Bath Spa University – RAK Campus. Compliant with RAK DOK Policy RAKDOK-POL-2026-04.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bsu:         #7C0A3A;
+  --bsu-dark:    #5B0829;
+  --bsu-glow:    rgba(124, 10, 58, 0.12);
+  --ink:         #141414;
+  --ink-soft:    #3D3D3A;
+  --ink-muted:   #73726C;
+  --bg:          #F7F5EF;
+  --surface:     #FFFFFF;
+  --border:      #E6E2D6;
+  --border-soft: #EFEBDE;
+  --accent:      var(--bsu);
+  --code-color:  var(--bsu);
+  --code-soft:   var(--bsu-glow);
+
+  --radius-sm: 6px;
+  --radius:    10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(20,20,20,0.04), 0 0 0 1px rgba(20,20,20,0.04);
+  --shadow:    0 2px 4px rgba(20,20,20,0.06), 0 0 0 1px rgba(20,20,20,0.04);
+  --shadow-lg: 0 12px 32px -8px rgba(20,20,20,0.14), 0 0 0 1px rgba(20,20,20,0.04);
+
+  --font-sans:  'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono:  'IBM Plex Mono', ui-monospace, monospace;
+  --font-display: 'Fraunces', Georgia, serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+
+/* ========== TOP BAR ========== */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--bsu);
+  color: #fff;
+  padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 2px 12px rgba(124,10,58,0.25);
+}
+.topbar__brand {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+.topbar__brand small {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-top: 1px;
+}
+.topbar__back {
+  background: rgba(255,255,255,0.15);
+  border: none; color: #fff;
+  padding: 8px 14px; border-radius: 999px;
+  font-size: 13px; font-weight: 500;
+  display: none; align-items: center; gap: 6px;
+}
+.topbar__back::before { content: "←"; font-size: 15px; }
+.topbar__back.show { display: inline-flex; }
+
+/* ========== EMERGENCY STRIP REMOVED ========== */
+
+/* ========== LAYOUT ========== */
+.app { min-height: calc(100vh - 120px); }
+.view { padding: 24px 20px 80px; max-width: 1040px; margin: 0 auto; animation: fadeIn 0.25s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ========== HOME ========== */
+.home__hero {
+  text-align: left;
+  margin: 8px 0 32px;
+}
+.home__hero .eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+.home__hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+.home__hero h1 em {
+  font-style: italic;
+  color: var(--bsu);
+  font-weight: 600;
+}
+.home__hero p {
+  font-size: 15px;
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 56ch;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 32px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Code tile grid */
+.tiles {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 560px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 820px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+
+.tile {
+  background: var(--tile-bg, #fff);
+  color: var(--tile-fg, #fff);
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 20px 18px;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  display: flex; flex-direction: column; gap: 6px;
+  min-height: 110px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: var(--shadow-sm);
+}
+.tile:active { transform: scale(0.98); }
+.tile:hover { box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+.tile__code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.tile__name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.tile__sub {
+  font-size: 12px;
+  opacity: 0.9;
+  margin-top: auto;
+}
+.tile__arrow {
+  position: absolute; top: 16px; right: 16px;
+  font-size: 18px; opacity: 0.6;
+}
+
+/* Utility cards (ERT, Maps) */
+.utility-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+@media (min-width: 560px) { .utility-row { grid-template-columns: repeat(3, 1fr); } }
+
+.util-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  text-align: left;
+  display: flex; flex-direction: column; gap: 4px;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  box-shadow: var(--shadow-sm);
+  min-height: 96px;
+  position: relative;
+}
+.util-card:hover { border-color: var(--bsu); transform: translateY(-1px); box-shadow: var(--shadow); }
+.util-card__label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bsu);
+  font-weight: 500;
+}
+.util-card__title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.util-card__desc {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* ========== CODE VIEW ========== */
+.code-hero {
+  background: var(--code-color);
+  color: #fff;
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.code-hero__badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  display: inline-block;
+  padding: 4px 10px;
+  background: rgba(255,255,255,0.18);
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.code-hero h2 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 38px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+.code-hero p { font-size: 14px; opacity: 0.9; margin: 0; }
+
+/* Three-wave banner */
+.waves {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+@media (min-width: 720px) { .waves { grid-template-columns: repeat(3, 1fr); } }
+.wave {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--wave-accent, var(--ink-muted));
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+.wave--spec { --wave-accent: #7C3AED; --wave-bg: #F5F3FF; }
+.wave--w1   { --wave-accent: #2563EB; --wave-bg: #EFF6FF; }
+.wave--w2   { --wave-accent: #EA580C; --wave-bg: #FFF7ED; }
+.wave__tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wave-accent);
+  font-weight: 500;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+.wave__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.wave__body {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+/* Role selector */
+.role-intro {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-style: italic;
+  margin: 20px 0 10px;
+}
+.roles {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.role-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-soft);
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+.role-chip:hover { border-color: var(--code-color); color: var(--code-color); }
+.role-chip.active {
+  background: var(--code-color);
+  color: #fff;
+  border-color: var(--code-color);
+  box-shadow: 0 4px 12px var(--code-soft);
+}
+
+/* Scenario filter */
+.scenarios {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.scenario-chip {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--ink-soft);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.scenario-chip.active {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+/* Steps */
+.steps { display: flex; flex-direction: column; gap: 10px; }
+.step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: start;
+  transition: border-color 0.15s;
+  position: relative;
+}
+.step:hover { border-color: var(--code-color); }
+.step--critical {
+  border-left: 3px solid var(--code-color);
+  background: linear-gradient(90deg, var(--code-soft) 0%, var(--surface) 40%);
+}
+.step__num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  min-width: 22px;
+  padding-top: 1px;
+}
+.step--critical .step__num { color: var(--code-color); font-weight: 700; }
+.step__text {
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.step__tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--code-color);
+  color: #fff;
+  margin-left: 6px;
+  vertical-align: 2px;
+  font-weight: 500;
+}
+.scenario-header {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 18px 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed var(--border);
+}
+.scenario-header:first-child { margin-top: 0; }
+
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 32px 20px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+.empty-state b { color: var(--ink-soft); font-weight: 600; }
+
+/* ========== ERT VIEW ========== */
+.ert-intro {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-sm);
+}
+.ert-intro h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+.ert-intro p { font-size: 13.5px; color: var(--ink-muted); margin: 0; }
+
+.person-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 680px) { .person-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.person {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 2px;
+  position: relative;
+  transition: border-color 0.15s;
+}
+.person:hover { border-color: var(--bsu); }
+.person.alt { opacity: 0.7; background: var(--bg); }
+.person__tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bsu);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.person.alt .person__tag { color: var(--ink-muted); }
+.person__name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.person__role {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+.person__contact {
+  display: flex; gap: 8px; margin-top: 10px;
+  flex-wrap: wrap;
+}
+.person__contact a {
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+.person__contact a:hover { background: var(--bsu); color: #fff; border-color: var(--bsu); }
+.person--vacant { opacity: 0.55; }
+.person--vacant .person__name { font-style: italic; color: var(--ink-muted); }
+.vacancy-flag {
+  background: #FEF08A;
+  color: #713F12;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-left: 8px;
+  font-weight: 600;
+}
+
+/* Team sections */
+.team-group { margin-top: 26px; }
+.team-group__header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 8px;
+}
+.team-group__title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.team-group__meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Wings table */
+.wing-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 8px;
+}
+.wing-card__head {
+  display: flex; align-items: baseline; gap: 8px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+.wing-card__id {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--bsu);
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+.wing-card__id.dep { background: #4B5563; }
+.wing-card__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+}
+.wing-card__exit {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+.wing-card__exit b { color: var(--bsu); }
+.wing-card__rooms {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  background: var(--ink);
+  color: #D1CFCA;
+  padding: 40px 20px 30px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  margin-top: 40px;
+}
+.footer__inner { max-width: 1040px; margin: 0 auto; }
+.footer__title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  color: #fff;
+  margin: 0 0 14px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.footer p { margin: 0 0 10px; }
+.footer__override {
+  border-left: 3px solid #DC2626;
+  padding-left: 12px;
+  color: #fff;
+  font-weight: 500;
+  margin: 14px 0;
+}
+.footer__meta {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #999694;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__brand" onclick="router('home')" style="cursor:pointer">
+    <div>
+      Bath Spa University
+      <small>RAK Campus · Emergency Portal</small>
+    </div>
+  </div>
+  <button class="topbar__back" id="backBtn" onclick="router('home')">Home</button>
+</header>
+
+<div class="emergency-strip-removed"></div>
+
+<main class="app" id="app">
+  <div class="view" id="bootLoader" style="text-align:center;padding:60px 20px;color:var(--ink-muted)">
+    <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">Loading portal content…</div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__title">About this Portal</div>
+    <p id="footerPurpose"></p>
+    <div class="footer__override" id="footerOverride"></div>
+    <p id="footerCompliance"></p>
+    <div class="footer__meta">
+      <span id="footerCopyright"></span>
+      <span id="footerVersion"></span>
+    </div>
+    <div class="footer__meta" id="footerDataSource" style="margin-top:8px;border-top:none;padding-top:0;opacity:0.6;font-size:10px;"></div>
+  </div>
+</footer>
+
+<script>
+// ========== DATA ==========
+// Single-endpoint live data loader. Paste your deployed Apps Script /exec
+// URL into PORTAL_ENDPOINT. Portal fetches the complete JSON in one call
+// and falls back to the bundled snapshot below if unreachable.
+//
+// To deploy the endpoint:
+//   1) Open the Google Sheet → Extensions → Apps Script
+//   2) Paste the contents of apps_script_code.gs → Save
+//   3) Deploy → New deployment → Type: Web app
+//      Execute as: Me  ·  Who has access: Anyone
+//   4) Copy the /exec URL → paste below
+const PORTAL_ENDPOINT = "https://script.google.com/macros/s/AKfycbx_va9dYcf65zPw7BwAkDYYGdPM7WPPgNufHuh6f3-IUPpvETVTOs4NSiyUOioMx_uU/exec"; // e.g. "https://script.google.com/macros/s/AKfycbx.../exec"
+
+const FALLBACK_DATA = {"settings": {"campus_name": "Bath Spa University – RAK Campus", "campus_short": "BSU-RAK", "campus_address": "RAKEZ Academic Zone, Block D, Al Dhait South, Ras Al Khaimah, UAE", "policy_ref": "RAKDOK-POL-2026-04", "plan_version": "1.0", "plan_date": "24 March 2026", "last_reviewed": "24 March 2026", "next_review": "March 2027", "approved_by": "Dr. Muhammad Nawaz Brohi, Campus Director", "approver_email": "mnbrohi@bathspa.ae", "logo_url": "", "primary_colour": "#7C0A3A", "ert_whatsapp_group": "BSU-RAK ERT Alerts", "ert_alert_tone": "Dedicated alert tone on ERT WhatsApp group — used ONLY for emergency alerts", "ert_ppe": "High-visibility jackets + identification hats/caps", "ert_ppe_location": "[TO CONFIRM — typically Reception or Admin Office]", "morning_attendance_location": "Reception", "morning_attendance_checked_by": "Health & Safety Officer", "morning_attendance_time": "Before 08:00", "belongings_rule": "STUDENTS LEAVE ALL BELONGINGS during evacuation. Campus closes after incident. Belongings collected the NEXT DAY. No exceptions.", "evacuation_chain": "WhatsApp alert → ERT activation → PA announcement → Wing Leaders coordinate door-to-door with class teachers → orderly exit", "wave_special": "⚡ SPECIAL DEPLOYMENT — Immediate, designated positions  ·  ERT · Wing Leaders · Action Team · Medical Team · SoD Buddies", "wave_1": "🌊 WAVE 1 — Immediate self-evacuation (no instruction needed)  ·  Non-duty staff · Students out of class  →  Nearest available exit", "wave_2": "🌊 WAVE 2 — Coordinated class-by-class (follows Wing Leader)  ·  Teaching staff + their students  →  Wing-assigned exit, closest classroom first", "classroom_headcount_rule": "At the START of every class, the tutor takes a physical note of the student count present (pen on paper or in the register). Digital attendance remains the formal academic record; the physical note is the evacuation baseline to reconcile at the assembly area.", "pdf_briefing_red": "BSU_RAK_CODE_RED_BRIEFING.pdf", "pdf_master_diagram": "BSU_RAK_EVACUATION_DIAGRAM.pdf", "alarm_sound_fire": "PRIMARY: Code Red announcement posted to programme WhatsApp groups (students) and ERT WhatsApp group (staff). SECONDARY: PA announcement if operable. Campus has NO manual fire alarm call points — WhatsApp is the primary trigger channel.", "alarm_sound_lockdown": "PA announcement: 'Code Yellow — Lockdown'", "alarm_sound_shelter": "PA announcement: 'Code Orange — Shelter-in-Place'", "alarm_sound_external": "PA announcement: 'Code Black — External Threat'", "all_clear_signal": "PA announcement: 'Code Green — All Clear' by Campus Director", "footer_purpose": "This portal presents the Emergency Management and Evacuation Plan of Bath Spa University – RAK Campus in an interactive format. It is designed for reference, training, drill preparation, and quick guidance during an actual incident.", "footer_override": "In a real emergency, always follow the instructions of the Emergency Response Team and UAE Civil Defence (997), Police (999), or Ambulance (998). Their directions override this portal.", "footer_compliance": "This portal complies with RAK DOK Policy RAKDOK-POL-2026-04 (Emergency Management and Evacuation Policy for International University Branch Campuses).", "footer_copyright": "© Bath Spa University – RAK Campus. All rights reserved."}, "codes": [{"code_id": "RED", "color_name": "Red", "color_hex": "#DC2626", "short_label": "Fire / Evacuate", "long_label": "CODE RED — Fire / Evacuate", "policy_ref": "Plan §6.1", "alarm_signal": "Code Red alert on program WhatsApp groups + PA announcement. No manual fire alarm on campus.", "tile_order": 1, "ert_activates": "YES", "wing_leaders_activate": "YES", "action_team_activates": "YES", "medical_team_activates": "YES"}, {"code_id": "YELLOW", "color_name": "Yellow", "color_hex": "#F59E0B", "short_label": "Lockdown", "long_label": "CODE YELLOW — Lockdown (Security Threat)", "policy_ref": "Plan §6.2", "alarm_signal": "PA: 'Code Yellow — Lockdown'", "tile_order": 2, "ert_activates": "YES", "wing_leaders_activate": "YES", "action_team_activates": "NO", "medical_team_activates": "STANDBY"}, {"code_id": "ORANGE", "color_name": "Orange", "color_hex": "#EA580C", "short_label": "Shelter-in-Place", "long_label": "CODE ORANGE — Shelter-in-Place (External Hazard)", "policy_ref": "Plan §6.3", "alarm_signal": "PA: 'Code Orange — Shelter-in-Place'", "tile_order": 3, "ert_activates": "YES", "wing_leaders_activate": "YES", "action_team_activates": "STANDBY", "medical_team_activates": "STANDBY"}, {"code_id": "BLACK", "color_name": "Black", "color_hex": "#111827", "short_label": "External Threat", "long_label": "CODE BLACK — External Explosion / Falling Debris", "policy_ref": "Plan §6.4", "alarm_signal": "PA: 'Code Black — External Threat'", "tile_order": 4, "ert_activates": "YES", "wing_leaders_activate": "YES", "action_team_activates": "YES", "medical_team_activates": "YES"}, {"code_id": "BLUE", "color_name": "Blue", "color_hex": "#2563EB", "short_label": "Medical Emergency", "long_label": "CODE BLUE — Medical Emergency", "policy_ref": "Plan §5+10", "alarm_signal": "PA: 'Code Blue — Medical'", "tile_order": 5, "ert_activates": "YES", "wing_leaders_activate": "LOCAL", "action_team_activates": "NO", "medical_team_activates": "YES"}, {"code_id": "PURPLE", "color_name": "Purple", "color_hex": "#7C3AED", "short_label": "Missing Person", "long_label": "CODE PURPLE — Missing Student / Person", "policy_ref": "Plan §10", "alarm_signal": "Internal ERT alert only", "tile_order": 6, "ert_activates": "YES", "wing_leaders_activate": "YES", "action_team_activates": "NO", "medical_team_activates": "STANDBY"}, {"code_id": "GREEN", "color_name": "Green", "color_hex": "#16A34A", "short_label": "All Clear", "long_label": "CODE GREEN — All Clear / Resume Activities", "policy_ref": "Plan §13", "alarm_signal": "PA: 'Code Green — All Clear'", "tile_order": 7, "ert_activates": "YES", "wing_leaders_activate": "YES", "action_team_activates": "NO", "medical_team_activates": "NO"}], "ert": [{"position": "Campus Director", "name": "Dr. Muhammad Nawaz Brohi", "role_in_emergency": "Overall authority; activates ERT; gives All Clear; signs off RAK DOK report", "mobile": "+971 50 422 9890", "email": "mnbrohi@bathspa.ae", "is_primary": "YES", "covers_for": "", "photo_url": ""}, {"position": "Operations Manager", "name": "Mr. Iftikhar Alam Khan", "role_in_emergency": "Tactical command; coordinates evacuation and operational teams; liaison with RAKEZ", "mobile": "+971 50 866 1786", "email": "iftikhar@bathspa.ae", "is_primary": "YES", "covers_for": "", "photo_url": ""}, {"position": "Health & Safety Officer", "name": "Mr. Muhammad Imran Khan", "role_in_emergency": "Safety oversight; verifies morning ERT attendance; usually leads Medical Team", "mobile": "+971 55 751 4396", "email": "imran@bathspa.ae", "is_primary": "YES", "covers_for": "", "photo_url": ""}, {"position": "Internal Comms Lead", "name": "Ms. Arooj Baig", "role_in_emergency": "Student, parent, staff comms — SMS, WhatsApp, email, LMS, PA system, social media", "mobile": "+971 50 928 5490", "email": "arooj@bathspa.ae", "is_primary": "YES", "covers_for": "", "photo_url": ""}, {"position": "External Comms Lead", "name": "", "role_in_emergency": "999/997/998 calls, RAK DOK immediate notification, RAKEZ liaison, media; drafts 24h RAK DOK report", "mobile": "", "email": "", "is_primary": "YES", "covers_for": "", "photo_url": ""}, {"position": "Transport Coordinator", "name": "Mr. Mohsin Saleem", "role_in_emergency": "Bus coordination; single point with transport providers", "mobile": "+971 50 146 9595", "email": "mohsin@bathspa.ae", "is_primary": "YES", "covers_for": "", "photo_url": ""}, {"position": "Incident Recorder", "name": "", "role_in_emergency": "Keeps time-stamped log of all decisions and events during incident; basis for RAK DOK 24h report", "mobile": "", "email": "", "is_primary": "YES", "covers_for": "", "photo_url": ""}, {"position": "Security Liaison", "name": "", "role_in_emergency": "Coordinates with RAKEZ gate security; controls access, clears path for emergency vehicles", "mobile": "", "email": "", "is_primary": "YES", "covers_for": "", "photo_url": ""}, {"position": "Reunification Lead", "name": "", "role_in_emergency": "Owns parent collection phase — ID verification, release log, coordination with Internal Comms", "mobile": "", "email": "", "is_primary": "YES", "covers_for": "", "photo_url": ""}, {"position": "Welfare Lead", "name": "", "role_in_emergency": "Leads post-incident psychological first aid; coordinates Welfare Team; follows up with distressed persons", "mobile": "", "email": "", "is_primary": "YES", "covers_for": "", "photo_url": ""}, {"position": "Campus Director (Alt)", "name": "Mr. Iftikhar Alam Khan", "role_in_emergency": "Covers Campus Director if Dr. Brohi unavailable", "mobile": "+971 50 866 1786", "email": "iftikhar@bathspa.ae", "is_primary": "NO", "covers_for": "Campus Director", "photo_url": ""}, {"position": "Operations Manager (Alt)", "name": "Dr. Muhammad Nawaz Brohi", "role_in_emergency": "Covers Operations Manager if Mr. Iftikhar unavailable", "mobile": "+971 50 422 9890", "email": "mnbrohi@bathspa.ae", "is_primary": "NO", "covers_for": "Operations Manager", "photo_url": ""}, {"position": "H&S Officer (Alt)", "name": "Ms. Lorena Quilatan", "role_in_emergency": "Covers H&S Officer if Mr. Imran unavailable", "mobile": "+971 56 978 9057", "email": "lorena@bathspa.ae", "is_primary": "NO", "covers_for": "Health & Safety Officer", "photo_url": ""}, {"position": "Internal Comms (Alt)", "name": "Ms. Arshiya Subhani", "role_in_emergency": "Covers Internal Comms Lead if Ms. Arooj unavailable", "mobile": "+971 52 667 2450", "email": "arshiya@bathspa.ae", "is_primary": "NO", "covers_for": "Internal Comms Lead", "photo_url": ""}, {"position": "External Comms (Alt)", "name": "", "role_in_emergency": "Covers External Comms Lead when primary unavailable", "mobile": "", "email": "", "is_primary": "NO", "covers_for": "External Comms Lead", "photo_url": ""}, {"position": "Transport Coord. (Alt)", "name": "Mr. Akhtar Ali", "role_in_emergency": "Covers Transport Coordinator if Mr. Mohsin unavailable", "mobile": "+971 55 621 3749", "email": "akhtar@bathspa.ae", "is_primary": "NO", "covers_for": "Transport Coordinator", "photo_url": ""}, {"position": "Incident Recorder (Alt)", "name": "", "role_in_emergency": "Covers Incident Recorder when primary unavailable", "mobile": "", "email": "", "is_primary": "NO", "covers_for": "Incident Recorder", "photo_url": ""}, {"position": "Security Liaison (Alt)", "name": "", "role_in_emergency": "Covers Security Liaison when primary unavailable", "mobile": "", "email": "", "is_primary": "NO", "covers_for": "Security Liaison", "photo_url": ""}, {"position": "Reunification (Alt)", "name": "", "role_in_emergency": "Covers Reunification Lead when primary unavailable", "mobile": "", "email": "", "is_primary": "NO", "covers_for": "Reunification Lead", "photo_url": ""}, {"position": "Welfare (Alt)", "name": "", "role_in_emergency": "Covers Welfare Lead when primary unavailable", "mobile": "", "email": "", "is_primary": "NO", "covers_for": "Welfare Lead", "photo_url": ""}], "wings": [{"wing_id": "GR", "wing_name": "Ground Floor – Right Wing", "floor": "Ground", "side": "Right", "rooms_covered": "[Fill in: e.g. Reception, Admission Office, Accounts, Director's Office, Canteen]", "assigned_exit": "Door 3 — Cafeteria exit to Sports Area", "leader_name": "", "leader_mobile": "", "leader_email": "", "is_deputy": "NO", "covers_wings": "—"}, {"wing_id": "GL", "wing_name": "Ground Floor – Left Wing", "floor": "Ground", "side": "Left", "rooms_covered": "[Fill in: e.g. Seminar Hall, Library, Computer Lab, Store]", "assigned_exit": "Door 2 — Seminar Hall exit to Sports Area", "leader_name": "", "leader_mobile": "", "leader_email": "", "is_deputy": "NO", "covers_wings": "—"}, {"wing_id": "FR", "wing_name": "First Floor – Right Wing", "floor": "First", "side": "Right", "rooms_covered": "Physics Lab, Preparation Room, Classrooms (East end), Toilets", "assigned_exit": "Door 1 — Main Entrance (RIGHT side of stairs)", "leader_name": "", "leader_mobile": "", "leader_email": "", "is_deputy": "NO", "covers_wings": "—"}, {"wing_id": "FL", "wing_name": "First Floor – Left Wing", "floor": "First", "side": "Left", "rooms_covered": "Staff Room, Supervision, Classrooms (West end), Corridor", "assigned_exit": "Door 1 — Main Entrance (LEFT side of stairs)", "leader_name": "", "leader_mobile": "", "leader_email": "", "is_deputy": "NO", "covers_wings": "—"}, {"wing_id": "DEP1", "wing_name": "Pooled Deputy 1", "floor": "Any", "side": "Any", "rooms_covered": "Steps into any wing when its primary leader is absent", "assigned_exit": "Per wing covered", "leader_name": "", "leader_mobile": "", "leader_email": "", "is_deputy": "YES", "covers_wings": "GR, GL, FR, FL"}, {"wing_id": "DEP2", "wing_name": "Pooled Deputy 2", "floor": "Any", "side": "Any", "rooms_covered": "Steps into any wing when its primary leader is absent", "assigned_exit": "Per wing covered", "leader_name": "", "leader_mobile": "", "leader_email": "", "is_deputy": "YES", "covers_wings": "GR, GL, FR, FL"}], "action_team": [{"slot_id": "AT1", "role_in_team": "Action Team Leader", "name": "", "mobile": "", "email": "", "certifications": "Fire Extinguisher, Hazmat Basic", "primary_wing": "", "trigger_codes": "RED, ORANGE, BLACK"}, {"slot_id": "AT2", "role_in_team": "Fire Extinguisher Operator 1", "name": "", "mobile": "", "email": "", "certifications": "Fire Extinguisher", "primary_wing": "", "trigger_codes": "RED, BLACK"}, {"slot_id": "AT3", "role_in_team": "Fire Extinguisher Operator 2", "name": "", "mobile": "", "email": "", "certifications": "Fire Extinguisher", "primary_wing": "", "trigger_codes": "RED, BLACK"}, {"slot_id": "AT4", "role_in_team": "Runner / Equipment Handler", "name": "", "mobile": "", "email": "", "certifications": "Fire Safety Awareness", "primary_wing": "", "trigger_codes": "RED, ORANGE, BLACK"}, {"slot_id": "AT5", "role_in_team": "Alternate / Reserve", "name": "", "mobile": "", "email": "", "certifications": "Fire Extinguisher", "primary_wing": "", "trigger_codes": "RED, BLACK"}], "medical_team": [{"slot_id": "MT1", "role_in_team": "Medical Team Leader", "name": "", "mobile": "", "email": "", "certifications": "First Aid, CPR, AED", "primary_wing": "", "trigger_codes": "BLUE, RED, BLACK"}, {"slot_id": "MT2", "role_in_team": "First Aider 1", "name": "", "mobile": "", "email": "", "certifications": "First Aid, CPR", "primary_wing": "", "trigger_codes": "BLUE, RED, BLACK"}, {"slot_id": "MT3", "role_in_team": "First Aider 2", "name": "", "mobile": "", "email": "", "certifications": "First Aid, CPR", "primary_wing": "", "trigger_codes": "BLUE, RED, BLACK"}, {"slot_id": "MT4", "role_in_team": "AED Operator", "name": "", "mobile": "", "email": "", "certifications": "AED, Basic Life Support", "primary_wing": "", "trigger_codes": "BLUE, BLACK"}, {"slot_id": "MT5", "role_in_team": "Alternate / Reserve", "name": "", "mobile": "", "email": "", "certifications": "First Aid", "primary_wing": "", "trigger_codes": "BLUE"}], "welfare_team": [{"slot_id": "WT1", "role_in_team": "Welfare Lead", "name": "", "mobile": "", "email": "", "certifications": "Mental Health First Aid, Safeguarding", "primary_wing": "", "activates_when": "Post-All-Clear; any code with casualties or distress"}, {"slot_id": "WT2", "role_in_team": "Counsellor 1", "name": "", "mobile": "", "email": "", "certifications": "Psychological First Aid", "primary_wing": "", "activates_when": "Post-All-Clear"}, {"slot_id": "WT3", "role_in_team": "Counsellor 2", "name": "", "mobile": "", "email": "", "certifications": "Psychological First Aid", "primary_wing": "", "activates_when": "Post-All-Clear"}, {"slot_id": "WT4", "role_in_team": "Student Liaison", "name": "", "mobile": "", "email": "", "certifications": "Safeguarding, Youth Support", "primary_wing": "", "activates_when": "Post-All-Clear"}, {"slot_id": "WT5", "role_in_team": "Alternate / Reserve", "name": "", "mobile": "", "email": "", "certifications": "Mental Health First Aid", "primary_wing": "", "activates_when": "Post-All-Clear"}], "sod_buddies": [{"student_id": "SOD1", "student_name": "[Fill in: current SoD student per Plan §8]", "condition_summary": "Leg mobility impairment; does not require wheelchair", "current_wing": "[Confirm wing]", "primary_buddy_name": "", "primary_buddy_role": "[e.g. Lecturer, Admin Staff]", "primary_buddy_mobile": "", "backup_buddy_name": "", "backup_buddy_mobile": "", "training_date": "", "notes": "On-campus buddy (NOT transport buddy). Transport-phase buddy is the assigned bus driver per Plan §8."}, {"student_id": "SOD2", "student_name": "[Empty slot — add if new SoD student enrols]", "condition_summary": "", "current_wing": "", "primary_buddy_name": "", "primary_buddy_role": "", "primary_buddy_mobile": "", "backup_buddy_name": "", "backup_buddy_mobile": "", "training_date": "", "notes": ""}, {"student_id": "SOD3", "student_name": "[Empty slot — add if new SoD student enrols]", "condition_summary": "", "current_wing": "", "primary_buddy_name": "", "primary_buddy_role": "", "primary_buddy_mobile": "", "backup_buddy_name": "", "backup_buddy_mobile": "", "training_date": "", "notes": ""}, {"student_id": "SOD4", "student_name": "[Empty slot — add if new SoD student enrols]", "condition_summary": "", "current_wing": "", "primary_buddy_name": "", "primary_buddy_role": "", "primary_buddy_mobile": "", "backup_buddy_name": "", "backup_buddy_mobile": "", "training_date": "", "notes": ""}, {"student_id": "SOD5", "student_name": "[Empty slot — add if new SoD student enrols]", "condition_summary": "", "current_wing": "", "primary_buddy_name": "", "primary_buddy_role": "", "primary_buddy_mobile": "", "backup_buddy_name": "", "backup_buddy_mobile": "", "training_date": "", "notes": ""}], "alert_protocol": [{"step_no": 1, "phase": "DAILY READINESS", "action": "All ERT members sign attendance at Reception before 08:00", "responsible": "Every ERT primary", "timing": "Every morning"}, {"step_no": 2, "phase": "DAILY READINESS", "action": "Safety Officer checks sign-in against ERT roster; notifies alternates for any absent primaries", "responsible": "H&S Officer", "timing": "By 08:15 daily"}, {"step_no": 3, "phase": "DAILY READINESS", "action": "ERT PPE (jackets, hats) verified at assigned stations; missing items restocked", "responsible": "Operations Manager", "timing": "Every morning"}, {"step_no": 4, "phase": "DAILY READINESS", "action": "Daily WhatsApp group status — all ERT members acknowledge 'Ready' in the ERT alert channel", "responsible": "Every ERT primary/alternate", "timing": "By 08:30 daily"}, {"step_no": 5, "phase": "DAILY READINESS", "action": "At start of each class, tutor takes physical note of student count present (pen on paper/in register). This is the evacuation baseline.", "responsible": "Every lecturer/tutor", "timing": "Start of each class"}, {"step_no": 6, "phase": "ALERT INITIATION", "action": "Witness or staff member posts incident on ERT WhatsApp group using the DEDICATED ALERT TONE", "responsible": "Any witness or staff member", "timing": "Immediate"}, {"step_no": 7, "phase": "ALERT INITIATION", "action": "Campus Director (or Ops Mgr if CD absent) confirms alert and assigns code (Red/Yellow/Orange/Black etc.)", "responsible": "Campus Director", "timing": "Within 30 seconds"}, {"step_no": 8, "phase": "ERT ACTIVATION", "action": "ERT members don PPE (jackets, hats), move to designated positions on their wings or command post", "responsible": "All ERT members", "timing": "Within 2 minutes"}, {"step_no": 9, "phase": "PUBLIC ANNOUNCEMENT", "action": "Internal Comms posts CODE RED (or relevant code) on every university/program WhatsApp group for students; PA announcement made twice", "responsible": "Internal Comms Lead + Ops Manager", "timing": "Immediately after Step 7"}, {"step_no": 10, "phase": "EXTERNAL NOTIFICATION", "action": "External Comms Lead calls the appropriate authority: 999 (Police), 997 (Fire), 998 (Ambulance) as required", "responsible": "External Comms Lead", "timing": "Within 1 minute of alert"}, {"step_no": 11, "phase": "WING COORDINATION", "action": "Wing Leaders move DOOR-TO-DOOR on their wing, coordinating with each class teacher for orderly evacuation or shelter", "responsible": "All 4 Wing Leaders", "timing": "Within 2 minutes"}, {"step_no": 12, "phase": "SoD ACTIVATION", "action": "SoD Buddies go immediately to their assigned student and take over their safe movement", "responsible": "All SoD Buddies", "timing": "Within 2 minutes"}, {"step_no": 13, "phase": "TEACHER ACTION", "action": "Teachers execute role-specific steps (see Steps_Red, Steps_Yellow, etc.) and keep students together", "responsible": "All teachers", "timing": "Continuous"}, {"step_no": 14, "phase": "GATE CONTROL", "action": "Security Liaison coordinates with RAKEZ gate security: block parent vehicles, clear path for emergency responders", "responsible": "Security Liaison", "timing": "Within 3 minutes"}, {"step_no": 15, "phase": "DOCUMENTATION", "action": "Incident Recorder keeps time-stamped log of every decision, action, and message from Step 6 onward", "responsible": "Incident Recorder", "timing": "Continuous"}, {"step_no": 16, "phase": "PARENT COMMS", "action": "Internal Comms sends follow-up SMS/WhatsApp/email update to all parents with incident type and instructions", "responsible": "Internal Comms Lead", "timing": "Within 10 minutes"}, {"step_no": 17, "phase": "ALL CLEAR", "action": "Campus Director gives Code Green via PA announcement and ERT WhatsApp group", "responsible": "Campus Director", "timing": "When authorities confirm safe"}, {"step_no": 18, "phase": "REUNIFICATION", "action": "If applicable, Reunification Lead opens the parent collection table at Campus Parking Lot with ID checks", "responsible": "Reunification Lead", "timing": "After All Clear"}, {"step_no": 19, "phase": "POST-INCIDENT", "action": "Welfare Team checks in with visibly distressed students, staff, and parents; follow-up calls in coming days", "responsible": "Welfare Lead + Team", "timing": "Within 24 hours"}, {"step_no": 20, "phase": "RAK DOK REPORTING", "action": "Incident Recorder hands timeline to External Comms Lead; External Comms drafts the 24-hour written report", "responsible": "Incident Recorder + Ext Comms", "timing": "Within 24 hours"}, {"step_no": 21, "phase": "DEBRIEF", "action": "ERT debrief meeting; lessons captured, any plan updates scheduled, training gaps flagged", "responsible": "All ERT", "timing": "Within 48 hours"}], "assembly": [{"area_id": "A1", "area_name": "Outside Block D Main Door", "type": "Primary (First Floor)", "location_description": "Area outside Block D main entrance, before the compound entrance/parking gate", "assigned_wings": "FR, FL (via Door 1)", "capacity": "~150 people", "use_when": "Default for first-floor wings using the Main Entrance"}, {"area_id": "A2", "area_name": "Sports Area", "type": "Primary (Ground Floor)", "location_description": "Sports Area — Soccer / Basketball / Volleyball Courts (reached via Doors 2 and 3)", "assigned_wings": "GR (via Door 3), GL (via Door 2)", "capacity": "~150 people", "use_when": "Default for ground-floor wings using rear exits"}, {"area_id": "R1", "area_name": "Campus Parking Lot", "type": "Reunification", "location_description": "Main parking lot outside Block D — safe zone for parents to collect students after an incident", "assigned_wings": "All", "capacity": "Full campus", "use_when": "Student reunification once emergency has passed"}, {"area_id": "O1", "area_name": "Off-site Relocation (TBD)", "type": "Off-Site", "location_description": "[Fill in: nearest safe relocation venue if campus itself is unsafe — e.g. RAKEZ main building, nearby mall]", "assigned_wings": "All", "capacity": "", "use_when": "Used only when Block D cannot be re-entered"}], "contacts": [{"service": "Police (Emergency)", "number": "999", "when_to_call": "Any security threat, active incident, crime in progress", "priority": "1"}, {"service": "Fire / Civil Defence", "number": "997", "when_to_call": "Fire, explosion, structural collapse, gas leak, rescue", "priority": "1"}, {"service": "Ambulance / Emergency Medical", "number": "998", "when_to_call": "Serious injury, medical emergency, collapse, severe bleeding", "priority": "1"}, {"service": "Coast Guard", "number": "996", "when_to_call": "Incidents near water (not typically applicable to campus)", "priority": "3"}, {"service": "Electricity Emergency (FEWA)", "number": "991", "when_to_call": "Power failure, electrical hazard, downed wire", "priority": "2"}, {"service": "Water Emergency (FEWA)", "number": "992", "when_to_call": "Major leak, water supply failure, flooding", "priority": "2"}, {"service": "Police (Non-Emergency)", "number": "901", "when_to_call": "Reporting of non-urgent incidents", "priority": "2"}, {"service": "Government Helpline", "number": "800 555", "when_to_call": "General non-urgent government services", "priority": "3"}, {"service": "RAK DOK Incident Reporting", "number": "compliance.dok@dok.rak.ae", "when_to_call": "Immediate notification of any reportable incident per §14", "priority": "1"}, {"service": "RAK DOK General", "number": "info@dok.rak.ae", "when_to_call": "Non-urgent queries to RAK DOK", "priority": "3"}, {"service": "Al Naseem Al Hadi Transport", "number": "+971 56 537 5663", "when_to_call": "Contracted bus provider — Mr. Naseem Khan", "priority": "2"}, {"service": "BSU-RAK Reception / Landline", "number": "+971 7 236 9495", "when_to_call": "Campus main landline", "priority": "3"}], "steps": {"RED": [{"code_id": "RED", "role": "Student", "step_no": 1, "scenario": "ALL", "step_text": "STOP IMMEDIATELY the moment a Code Red alert arrives. The primary channel for students is your programme's university WhatsApp group; a PA announcement may follow. Do NOT wait for a second notice.", "is_critical": "YES"}, {"code_id": "RED", "role": "Student", "step_no": 2, "scenario": "ALL", "step_text": "CARRY ONLY YOUR PHONE. Nothing else. The phone must be silent, in your pocket, and NOT used for calls or messages until staff tell you it's okay.", "is_critical": "YES"}, {"code_id": "RED", "role": "Student", "step_no": 3, "scenario": "IN_CLASS", "step_text": "STAY IN THE CLASSROOM. Do NOT leave on your own. Wait for your lecturer's or tutor's instruction before you step out. The Wing Leader coordinates evacuation one class at a time to prevent corridor congestion.", "is_critical": "YES"}, {"code_id": "RED", "role": "Student", "step_no": 4, "scenario": "IN_CLASS", "step_text": "PHONE ONLY — leave everything else behind. Bags, laptops, books, water bottles all stay in the classroom. Campus will be CLOSED after the evacuation. You will collect your belongings the NEXT DAY.", "is_critical": "YES"}, {"code_id": "RED", "role": "Student", "step_no": 5, "scenario": "IN_CLASS", "step_text": "When your lecturer says 'go', line up behind them and move calmly as a group. Do not rush past others.", "is_critical": "YES"}, {"code_id": "RED", "role": "Student", "step_no": 6, "scenario": "IN_CLASS", "step_text": "EXCEPTION: If you see smoke or flames IN or NEXT TO your classroom, your lecturer will evacuate you immediately without waiting. Do not hesitate — follow them out.", "is_critical": "YES"}, {"code_id": "RED", "role": "Student", "step_no": 7, "scenario": "OUT_OF_CLASS", "step_text": "If you are in a corridor, canteen, library, or toilet when the alert comes through: MOVE OUT of the building immediately via the nearest exit. Do NOT go back to your classroom for anything.", "is_critical": "YES"}, {"code_id": "RED", "role": "Student", "step_no": 8, "scenario": "OUT_OF_CLASS", "step_text": "Follow your Wing Leader (high-visibility jacket + ERT hat) or the nearest staff member. Take only what you already have with you — phone at minimum.", "is_critical": "YES"}, {"code_id": "RED", "role": "Student", "step_no": 9, "scenario": "ALL", "step_text": "Walk — do NOT run. Keep CLOSE TO THE CORRIDOR WALLS, not the centre. Stay AWAY from windows. The centre of the corridor must stay clear for emergency responders coming in.", "is_critical": "YES"}, {"code_id": "RED", "role": "Student", "step_no": 10, "scenario": "ALL", "step_text": "Use YOUR WING'S ASSIGNED EXIT — not the physically nearest one. Evacuation paths are designed NOT to cross. GR (Reception/Canteen side) → Door 3 (Cafeteria to Sports Area). GL (Seminar Hall side) → Door 2 (Seminar Hall to Sports Area). FR (first floor east) → Door 1 via the RIGHT side of the stairs. FL (first floor west) → Door 1 via the LEFT side of the stairs.", "is_critical": "YES"}, {"code_id": "RED", "role": "Student", "step_no": 11, "scenario": "ALL", "step_text": "Proceed to your assembly area. GROUND floor wings (GR/GL) via Doors 2 and 3 → SPORTS AREA (Soccer/Basketball/Volleyball courts). FIRST floor wings (FR/FL) via Door 1 → OUTSIDE BLOCK D MAIN DOOR (before the compound gate). Stay with your class group.", "is_critical": "YES"}, {"code_id": "RED", "role": "Student", "step_no": 12, "scenario": "ALL", "step_text": "Stay at the assembly area until your lecturer has completed the headcount. WAIT FOR INSTRUCTIONS FROM STAFF before contacting anyone. Do not leave the area. Wait for the Campus Director's All Clear (Code Green).", "is_critical": "YES"}, {"code_id": "RED", "role": "Student", "step_no": 13, "scenario": "ALL", "step_text": "DO NOT re-enter the building — for any reason, not even for a bag — until authorities confirm it is safe.", "is_critical": "YES"}, {"code_id": "RED", "role": "Staff", "step_no": 1, "scenario": "ALL", "step_text": "IF YOU ARE ON THE ERT, A WING LEADER, OR A MEMBER OF THE ACTION TEAM, MEDICAL TEAM, OR A SoD BUDDY — your named role overrides these general Staff steps. Go directly to your team's dedicated page in the portal.", "is_critical": "YES"}, {"code_id": "RED", "role": "Staff", "step_no": 2, "scenario": "IN_CLASS", "step_text": "If you discover the fire yourself, POST ON THE ERT WHATSAPP GROUP IMMEDIATELY with the dedicated alert tone. Do NOT call 997 yourself — the External Comms Lead confirms with the Campus Director and places the call.", "is_critical": "YES"}, {"code_id": "RED", "role": "Staff", "step_no": 3, "scenario": "IN_CLASS", "step_text": "Take your attendance register AND your start-of-class HEADCOUNT note. The headcount is your working number for the assembly-area reconciliation; digital attendance stays as the formal record.", "is_critical": "YES"}, {"code_id": "RED", "role": "Staff", "step_no": 4, "scenario": "IN_CLASS", "step_text": "Keep your students IN the classroom until your Wing Leader (high-vis jacket + ERT hat) reaches your room. The Wing Leader sequences evacuation closest-classroom-first to prevent corridor bottleneck.", "is_critical": "YES"}, {"code_id": "RED", "role": "Staff", "step_no": 5, "scenario": "IN_CLASS", "step_text": "EXCEPTION: If smoke or flames are visible IN or NEXT TO your classroom, evacuate IMMEDIATELY without waiting for the Wing Leader. Take the nearest safe route.", "is_critical": "YES"}, {"code_id": "RED", "role": "Staff", "step_no": 6, "scenario": "IN_CLASS", "step_text": "ENFORCE the phone-only rule — students keep only their phone (silent, pocketed). Everything else stays. Campus will be closed; belongings collected next day.", "is_critical": "YES"}, {"code_id": "RED", "role": "Staff", "step_no": 7, "scenario": "IN_CLASS", "step_text": "Lead students out in a single file. Walk CLOSE to the corridor walls, not down the centre. The centre must stay clear for Civil Defence entering.", "is_critical": "YES"}, {"code_id": "RED", "role": "Staff", "step_no": 8, "scenario": "IN_CLASS", "step_text": "Use your wing's ASSIGNED EXIT — not the nearest one. GR → Door 3 (Cafeteria). GL → Door 2 (Seminar Hall). FR → Door 1 via RIGHT stairs. FL → Door 1 via LEFT stairs.", "is_critical": "YES"}, {"code_id": "RED", "role": "Staff", "step_no": 9, "scenario": "IN_CLASS", "step_text": "Do NOT attempt to fight the fire with an extinguisher unless you are trained, the fire is small, and you have a clear escape route behind you. The Action Team handles this.", "is_critical": "YES"}, {"code_id": "RED", "role": "Staff", "step_no": 10, "scenario": "IN_CLASS", "step_text": "At the assembly area (Sports Area for GR/GL; Outside Main Door for FR/FL), reconcile your headcount against your start-of-class number. Report any missing students to your Wing Leader IMMEDIATELY.", "is_critical": "YES"}, {"code_id": "RED", "role": "Staff", "step_no": 11, "scenario": "IN_CLASS", "step_text": "Remain with your class group. Do not dismiss students until the Campus Director gives Code Green. Wait for staff instructions before students contact anyone.", "is_critical": "YES"}, {"code_id": "RED", "role": "Staff", "step_no": 12, "scenario": "OUT_OF_CLASS", "step_text": "You are WAVE 1 — self-evacuate IMMEDIATELY via the nearest available exit. Do not wait for instruction. Do not check on colleagues. Do not return to your office.", "is_critical": "YES"}, {"code_id": "RED", "role": "Staff", "step_no": 13, "scenario": "OUT_OF_CLASS", "step_text": "Take only your phone. Leave everything else — bag, laptop, paperwork. Campus will be closed; belongings collected next day.", "is_critical": "YES"}, {"code_id": "RED", "role": "Staff", "step_no": 14, "scenario": "OUT_OF_CLASS", "step_text": "Walk — do NOT run. Keep CLOSE to the corridor walls, not the centre. The centre must stay clear for responders.", "is_critical": "YES"}, {"code_id": "RED", "role": "Staff", "step_no": 15, "scenario": "OUT_OF_CLASS", "step_text": "Proceed to whichever assembly area matches your exit (Sports Area via Doors 2/3; Outside Main Door via Door 1). Report to the nearest Wing Leader so you are accounted for.", "is_critical": "YES"}, {"code_id": "RED", "role": "Staff", "step_no": 16, "scenario": "OUT_OF_CLASS", "step_text": "Do NOT re-enter the building until the Campus Director gives All Clear.", "is_critical": "YES"}, {"code_id": "RED", "role": "Wing Leader", "step_no": 1, "scenario": "ALL", "step_text": "Don your PPE IMMEDIATELY — high-visibility jacket + ERT hat. Students and staff must be able to spot you instantly.", "is_critical": "YES"}, {"code_id": "RED", "role": "Wing Leader", "step_no": 2, "scenario": "ALL", "step_text": "On the ERT WhatsApp alert, go to YOUR wing. Your wing evacuates through its ASSIGNED EXIT — GR → Door 3 (Cafeteria), GL → Door 2 (Seminar Hall), FR → Door 1 right side of stairs, FL → Door 1 left side of stairs. All 4 wings evacuate SIMULTANEOUSLY.", "is_critical": "YES"}, {"code_id": "RED", "role": "Wing Leader", "step_no": 3, "scenario": "ALL", "step_text": "Sequence WITHIN your wing: (1) Anyone already OUT OF CLASS (corridor, canteen, library, toilet) self-evacuates FIRST — they don't wait for you. (2) THEN you visit classrooms IN ORDER FROM CLOSEST TO THE ASSIGNED EXIT, working inward. This prevents corridor bottleneck.", "is_critical": "YES"}, {"code_id": "RED", "role": "Wing Leader", "step_no": 4, "scenario": "ALL", "step_text": "At each class: tell the teacher it's their turn to evacuate, confirm they have their register, confirm no student is left inside (check toilets, store rooms, labs). Close the door as you clear each room.", "is_critical": "YES"}, {"code_id": "RED", "role": "Wing Leader", "step_no": 5, "scenario": "ALL", "step_text": "Enforce the phone-only rule as you go — remind students and any hesitating staff to leave everything except phones.", "is_critical": "YES"}, {"code_id": "RED", "role": "Wing Leader", "step_no": 6, "scenario": "ALL", "step_text": "Ensure students are walking CLOSE TO THE WALLS, not down the centre of the corridor. Keep the centre clear for Civil Defence entering.", "is_critical": "YES"}, {"code_id": "RED", "role": "Wing Leader", "step_no": 7, "scenario": "ALL", "step_text": "If fire is visible in your wing, skip the ordered coordination — evacuate everyone immediately. Report to Ops Manager that you've switched to rapid evacuation.", "is_critical": "YES"}, {"code_id": "RED", "role": "Wing Leader", "step_no": 8, "scenario": "ALL", "step_text": "Report any stragglers, injuries, or locked rooms to the Operations Manager (Mr. Iftikhar, +971 50 866 1786) via WhatsApp or direct call.", "is_critical": "YES"}, {"code_id": "RED", "role": "Wing Leader", "step_no": 9, "scenario": "ALL", "step_text": "At the assembly area (Sports Area for GR/GL; Outside Block D Main Door for FR/FL), collect headcount reports from every lecturer in your wing.", "is_critical": "YES"}, {"code_id": "RED", "role": "Wing Leader", "step_no": 10, "scenario": "ALL", "step_text": "Report wing status to Campus Director: 'Wing [GR/GL/FR/FL] clear, [X] students + [Y] staff accounted for' or list missing persons.", "is_critical": "YES"}, {"code_id": "RED", "role": "Action Team", "step_no": 1, "scenario": "ALL", "step_text": "On Code Red alert (ERT WhatsApp with alert tone; PA announcement if available) — SELF-DEPLOY immediately. Do NOT wait for further instruction from the Campus Director or Wing Leader.", "is_critical": "YES"}, {"code_id": "RED", "role": "Action Team", "step_no": 2, "scenario": "ALL", "step_text": "Don your PPE at the designated station: fire-safety vest, heat-resistant gloves, smoke hood if available. Collect the nearest fire extinguisher en route to the fire.", "is_critical": "YES"}, {"code_id": "RED", "role": "Action Team", "step_no": 3, "scenario": "ALL", "step_text": "Move to the fire location. Before approaching, assess three things: (a) Is the fire SMALL — waste bin, small electrical, localised? (b) Is it CONTAINED — not spreading to walls, ceiling, or multiple items? (c) Do you have a CLEAR escape route behind you?", "is_critical": "YES"}, {"code_id": "RED", "role": "Action Team", "step_no": 4, "scenario": "ALL", "step_text": "If YES to all three — attempt to extinguish. Match extinguisher type to fire: CO₂ or powder for electrical, water for solids (paper, wood, fabric), foam for liquids. Aim at the BASE of the flames, not the top.", "is_critical": "YES"}, {"code_id": "RED", "role": "Action Team", "step_no": 5, "scenario": "ALL", "step_text": "If ANY of the three conditions is NO — WITHDRAW IMMEDIATELY. Do not be a hero. Close the door behind you to contain the fire and limit oxygen supply.", "is_critical": "YES"}, {"code_id": "RED", "role": "Action Team", "step_no": 6, "scenario": "ALL", "step_text": "Report status to Campus Director on ERT WhatsApp: 'Action Team — fire [controlled / uncontrolled] at [location]'. Keep it short and factual.", "is_critical": "YES"}, {"code_id": "RED", "role": "Action Team", "step_no": 7, "scenario": "ALL", "step_text": "Once withdrawn, do NOT re-enter. Join the evacuation. On Civil Defence arrival at the gate, brief them: describe the fire, location, what you did, what's still burning.", "is_critical": "YES"}, {"code_id": "RED", "role": "Medical Team", "step_no": 1, "scenario": "ALL", "step_text": "On Code Red alert (ERT WhatsApp with alert tone; PA announcement if available) — SELF-DEPLOY to the PRIMARY ASSEMBLY AREA with the First Aid Kit and AED.", "is_critical": "YES"}, {"code_id": "RED", "role": "Medical Team", "step_no": 2, "scenario": "ALL", "step_text": "Don PPE — high-visibility medical vest, disposable gloves. Position at the assembly area where evacuees will be arriving.", "is_critical": "YES"}, {"code_id": "RED", "role": "Medical Team", "step_no": 3, "scenario": "ALL", "step_text": "Triage arriving students and staff. Look for: smoke inhalation (coughing, soot around mouth, breathing difficulty), burns, trips/falls, panic attacks, chest pain, loss of consciousness.", "is_critical": "YES"}, {"code_id": "RED", "role": "Medical Team", "step_no": 4, "scenario": "ALL", "step_text": "Smoke inhalation — move person to cleaner air, sit upright, monitor breathing. If breathing difficulty persists or worsens, request ambulance via External Comms Lead.", "is_critical": "YES"}, {"code_id": "RED", "role": "Medical Team", "step_no": 5, "scenario": "ALL", "step_text": "Burns — cool with clean running water for 15-20 minutes. Do NOT use ice, ointments, or creams. Cover loosely with sterile dressing. Never remove clothing stuck to a burn.", "is_critical": "YES"}, {"code_id": "RED", "role": "Medical Team", "step_no": 6, "scenario": "ALL", "step_text": "Cardiac symptoms (chest pain, collapse, unresponsiveness) — begin CPR if trained. AED location: [TO BE FILLED]. Request ambulance via External Comms Lead immediately.", "is_critical": "YES"}, {"code_id": "RED", "role": "Medical Team", "step_no": 7, "scenario": "ALL", "step_text": "Maintain a casualty log — name, symptoms, treatment given, time — and hand to the Incident Recorder at end of incident for inclusion in the 24-hour RAK DOK report.", "is_critical": "YES"}, {"code_id": "RED", "role": "Parent", "step_no": 1, "scenario": "ALL", "step_text": "If you receive an SMS/email/WhatsApp alert about a fire evacuation at BSU-RAK, do NOT drive to the campus during the incident.", "is_critical": "YES"}, {"code_id": "RED", "role": "Parent", "step_no": 2, "scenario": "ALL", "step_text": "It's safer for everyone, including your child, if you wait for the official reunification call. Emergency vehicles need clear access to the campus.", "is_critical": "YES"}, {"code_id": "RED", "role": "Parent", "step_no": 3, "scenario": "ALL", "step_text": "Reunification happens at the Campus Parking Lot after All Clear. Bring government-issued photo ID.", "is_critical": "YES"}, {"code_id": "RED", "role": "Parent", "step_no": 4, "scenario": "ALL", "step_text": "You will only be allowed to collect your child against the authorised pickup list. No exceptions.", "is_critical": "YES"}, {"code_id": "RED", "role": "Parent", "step_no": 5, "scenario": "ALL", "step_text": "For urgent updates, contact Internal Comms: Ms. Arooj Baig (+971 50 928 5490). Do not call 999/997/998 unless you are reporting a separate emergency.", "is_critical": ""}, {"code_id": "RED", "role": "Visitor", "step_no": 1, "scenario": "ALL", "step_text": "On a Code Red PA announcement, or on any staff instruction to evacuate — stop your meeting/activity immediately.", "is_critical": "YES"}, {"code_id": "RED", "role": "Visitor", "step_no": 2, "scenario": "ALL", "step_text": "Leave the building through the MAIN ENTRANCE (Door 1). Do not try to find your host or go back for belongings.", "is_critical": "YES"}, {"code_id": "RED", "role": "Visitor", "step_no": 3, "scenario": "ALL", "step_text": "If Door 1 is blocked by smoke or fire, use the alternate exits: Door 2 (via Seminar Hall → Sports Area) or Door 3 (via Canteen → Sports Area). Follow any staff member in a high-visibility jacket.", "is_critical": "YES"}, {"code_id": "RED", "role": "Visitor", "step_no": 4, "scenario": "ALL", "step_text": "Proceed to the assembly area matching your exit: SPORTS AREA if you used Doors 2 or 3 (rear exits), OR OUTSIDE BLOCK D MAIN DOOR if you used Door 1 (front exit). Report to a staff member in a high-visibility vest so you can be accounted for.", "is_critical": "YES"}, {"code_id": "RED", "role": "Visitor", "step_no": 5, "scenario": "ALL", "step_text": "Do not re-enter the building until the All Clear is announced by the Campus Director.", "is_critical": "YES"}], "YELLOW": [{"code_id": "YELLOW", "role": "Student", "step_no": 1, "scenario": "ALL", "step_text": "When you hear 'Code Yellow — Lockdown', STOP moving between rooms immediately.", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Student", "step_no": 2, "scenario": "ALL", "step_text": "Go to the nearest classroom, lab, or secure room. Do NOT try to leave the building.", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Student", "step_no": 3, "scenario": "ALL", "step_text": "Once inside, your teacher will lock the door. Sit or lie down, away from windows and door vision panels.", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Student", "step_no": 4, "scenario": "ALL", "step_text": "Silence your phone completely — no vibrate. Do not use it to make calls. Text only if absolutely necessary.", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Student", "step_no": 5, "scenario": "ALL", "step_text": "Stay low, quiet, and still. Do NOT open the door for anyone, even if they knock or call your name.", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Student", "step_no": 6, "scenario": "ALL", "step_text": "Wait for the All Clear (Code Green) from the Campus Director or an instruction from UAE Police (999).", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Staff", "step_no": 1, "scenario": "ALL", "step_text": "On 'Code Yellow', immediately lock your classroom door from the inside.", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Staff", "step_no": 2, "scenario": "ALL", "step_text": "Close blinds/curtains. Turn off lights if it's safer to do so.", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Staff", "step_no": 3, "scenario": "ALL", "step_text": "Move students away from windows and door vision panels. Position behind solid furniture (desks, cabinets).", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Staff", "step_no": 4, "scenario": "ALL", "step_text": "Take a silent headcount. Note any missing students — you will report them after All Clear, NOT during lockdown.", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Staff", "step_no": 5, "scenario": "ALL", "step_text": "Keep students silent. Reassure quietly. Do not open the door for anyone — staff, students, visitors — until All Clear is given by Campus Director or Police.", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Staff", "step_no": 6, "scenario": "ALL", "step_text": "If you have information about the threat (what you saw, where), text it to the Campus Director (+971 50 422 9890) — do not call.", "is_critical": ""}, {"code_id": "YELLOW", "role": "Wing Leader", "step_no": 1, "scenario": "ALL", "step_text": "Verify every room on your wing is locked down. Do a SILENT visual check via door windows if safe.", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Wing Leader", "step_no": 2, "scenario": "ALL", "step_text": "Do NOT move through corridors unnecessarily. If you must move, stay low and against interior walls.", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Wing Leader", "step_no": 3, "scenario": "ALL", "step_text": "Report any unlocked rooms, missing staff, or students in corridors to Campus Director via TEXT only.", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Wing Leader", "step_no": 4, "scenario": "ALL", "step_text": "Wait for All Clear before unlocking anything. Follow Police/Civil Defence instructions if they reach your wing.", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Wing Leader", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "YELLOW", "role": "Action Team", "step_no": 1, "scenario": "ALL", "step_text": "[DRAFT PENDING — will follow the Code Red pattern once Red is approved]", "is_critical": ""}, {"code_id": "YELLOW", "role": "Medical Team", "step_no": 1, "scenario": "ALL", "step_text": "[DRAFT PENDING — will follow the Code Red pattern once Red is approved]", "is_critical": ""}, {"code_id": "YELLOW", "role": "Parent", "step_no": 1, "scenario": "ALL", "step_text": "If you receive a Lockdown notification from BSU-RAK, do NOT come to the campus. Do NOT call your child's phone.", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Parent", "step_no": 2, "scenario": "ALL", "step_text": "Your child is safest staying silent, hidden, and not distracted by a ringing phone.", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Parent", "step_no": 3, "scenario": "ALL", "step_text": "Wait for official updates from the Admin/Comms Leader. Reunification details will follow the All Clear.", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Parent", "step_no": 4, "scenario": "ALL", "step_text": "If you genuinely believe your child is in immediate danger, call 999 (Police) and give them the campus address.", "is_critical": ""}, {"code_id": "YELLOW", "role": "Parent", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "YELLOW", "role": "Visitor", "step_no": 1, "scenario": "ALL", "step_text": "On 'Code Yellow', go into the nearest room IMMEDIATELY. Do not try to exit the building or find your host.", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Visitor", "step_no": 2, "scenario": "ALL", "step_text": "Help staff lock the door. Move away from windows. Silence your phone.", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Visitor", "step_no": 3, "scenario": "ALL", "step_text": "Stay quiet and still until the All Clear is announced.", "is_critical": "YES"}, {"code_id": "YELLOW", "role": "Visitor", "step_no": 4, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "YELLOW", "role": "Visitor", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}], "ORANGE": [{"code_id": "ORANGE", "role": "Student", "step_no": 1, "scenario": "ALL", "step_text": "When you hear 'Code Orange — Shelter-in-Place', stay inside the building.", "is_critical": "YES"}, {"code_id": "ORANGE", "role": "Student", "step_no": 2, "scenario": "ALL", "step_text": "If you are outside (sports area, parking), move INSIDE immediately via the nearest door.", "is_critical": "YES"}, {"code_id": "ORANGE", "role": "Student", "step_no": 3, "scenario": "ALL", "step_text": "Move to an interior room or corridor — away from windows and external walls.", "is_critical": "YES"}, {"code_id": "ORANGE", "role": "Student", "step_no": 4, "scenario": "ALL", "step_text": "Follow your teacher's instructions. Stay with your class group.", "is_critical": "YES"}, {"code_id": "ORANGE", "role": "Student", "step_no": 5, "scenario": "ALL", "step_text": "Listen for updates on the PA system. Do NOT leave the building until Code Green is announced.", "is_critical": "YES"}, {"code_id": "ORANGE", "role": "Staff", "step_no": 1, "scenario": "ALL", "step_text": "Bring students INSIDE from any outdoor area. Account for everyone.", "is_critical": "YES"}, {"code_id": "ORANGE", "role": "Staff", "step_no": 2, "scenario": "ALL", "step_text": "Close all external windows and doors. Draw curtains if the threat is visual/environmental.", "is_critical": "YES"}, {"code_id": "ORANGE", "role": "Staff", "step_no": 3, "scenario": "ALL", "step_text": "Move students away from windows to interior rooms — corridors, toilets, seminar hall if safer.", "is_critical": "YES"}, {"code_id": "ORANGE", "role": "Staff", "step_no": 4, "scenario": "ALL", "step_text": "Take a headcount. Report to Wing Leader if anyone is missing.", "is_critical": "YES"}, {"code_id": "ORANGE", "role": "Staff", "step_no": 5, "scenario": "ALL", "step_text": "Continue to monitor PA and email for updates from the ERT.", "is_critical": ""}, {"code_id": "ORANGE", "role": "Wing Leader", "step_no": 1, "scenario": "ALL", "step_text": "Confirm all students and staff on your wing are inside and away from external walls/windows.", "is_critical": "YES"}, {"code_id": "ORANGE", "role": "Wing Leader", "step_no": 2, "scenario": "ALL", "step_text": "Check toilets, staircases, and outside areas accessible from your wing.", "is_critical": "YES"}, {"code_id": "ORANGE", "role": "Wing Leader", "step_no": 3, "scenario": "ALL", "step_text": "Report wing status to Campus Director: 'Wing [X] all indoors, [Y] persons sheltering'.", "is_critical": "YES"}, {"code_id": "ORANGE", "role": "Wing Leader", "step_no": 4, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "ORANGE", "role": "Wing Leader", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "ORANGE", "role": "Action Team", "step_no": 1, "scenario": "ALL", "step_text": "[DRAFT PENDING — will follow the Code Red pattern once Red is approved]", "is_critical": ""}, {"code_id": "ORANGE", "role": "Medical Team", "step_no": 1, "scenario": "ALL", "step_text": "[DRAFT PENDING — will follow the Code Red pattern once Red is approved]", "is_critical": ""}, {"code_id": "ORANGE", "role": "Parent", "step_no": 1, "scenario": "ALL", "step_text": "A Code Orange means your child is safer inside the building than outside. They are not being evacuated.", "is_critical": "YES"}, {"code_id": "ORANGE", "role": "Parent", "step_no": 2, "scenario": "ALL", "step_text": "Do not attempt to collect your child during a Shelter-in-Place. Wait for an official release from Admin/Comms.", "is_critical": "YES"}, {"code_id": "ORANGE", "role": "Parent", "step_no": 3, "scenario": "ALL", "step_text": "Bus services may be delayed or suspended during Code Orange. Alternative transport will be arranged after All Clear.", "is_critical": ""}, {"code_id": "ORANGE", "role": "Parent", "step_no": 4, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "ORANGE", "role": "Parent", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "ORANGE", "role": "Visitor", "step_no": 1, "scenario": "ALL", "step_text": "Stay inside the building. Move with staff to an interior area.", "is_critical": "YES"}, {"code_id": "ORANGE", "role": "Visitor", "step_no": 2, "scenario": "ALL", "step_text": "Do not attempt to drive away during Code Orange. Remain on campus until released.", "is_critical": "YES"}, {"code_id": "ORANGE", "role": "Visitor", "step_no": 3, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "ORANGE", "role": "Visitor", "step_no": 4, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "ORANGE", "role": "Visitor", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}], "BLACK": [{"code_id": "BLACK", "role": "Student", "step_no": 1, "scenario": "ALL", "step_text": "If you hear an explosion, see falling debris, or hear 'Code Black — External Threat' on PA: MOVE AWAY from windows immediately.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Student", "step_no": 2, "scenario": "ALL", "step_text": "Drop to the floor. Cover your head with your arms.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Student", "step_no": 3, "scenario": "ALL", "step_text": "When safe, move to an interior corridor or interior room — NOT near external walls, glass, or windows.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Student", "step_no": 4, "scenario": "ALL", "step_text": "Stay low. Follow your teacher's instructions. Do NOT go outside unless specifically told to.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Student", "step_no": 5, "scenario": "ALL", "step_text": "Wait for the ERT, Police, or Civil Defence to announce the next action — shelter continues, evacuation, or All Clear.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Staff", "step_no": 1, "scenario": "ALL", "step_text": "Immediately instruct all students to move AWAY from windows and glass doors.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Staff", "step_no": 2, "scenario": "ALL", "step_text": "Drop students to the floor under desks if debris is active. Cover heads.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Staff", "step_no": 3, "scenario": "ALL", "step_text": "Move to interior rooms or corridors as soon as it is safe to do so.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Staff", "step_no": 4, "scenario": "ALL", "step_text": "Do a rapid injury check. Alert H&S Officer (Mr. Imran, +971 55 751 4396) — Medical Team will be deployed to treat casualties.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Staff", "step_no": 5, "scenario": "ALL", "step_text": "If there is a fire from the blast, the Action Team responds. Focus on keeping students sheltered.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Staff", "step_no": 6, "scenario": "ALL", "step_text": "Campus Director will activate ERT and contact 999/997. Follow any instruction they relay.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Staff", "step_no": 7, "scenario": "ALL", "step_text": "If buildings become unsafe, evacuation will be ordered in coordination with Civil Defence — wait for the direction.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Wing Leader", "step_no": 1, "scenario": "ALL", "step_text": "Immediately check your wing for injuries — falling glass or debris can cause casualties.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Wing Leader", "step_no": 2, "scenario": "ALL", "step_text": "Clear any corridor with broken glass or damage. Close doors to damaged rooms.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Wing Leader", "step_no": 3, "scenario": "ALL", "step_text": "Report wing status to Campus Director: injuries, damage, any missing persons.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Wing Leader", "step_no": 4, "scenario": "ALL", "step_text": "Wait for ERT decision: continued shelter, controlled evacuation, or All Clear.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Wing Leader", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "BLACK", "role": "Action Team", "step_no": 1, "scenario": "ALL", "step_text": "[DRAFT PENDING — will follow the Code Red pattern once Red is approved]", "is_critical": ""}, {"code_id": "BLACK", "role": "Medical Team", "step_no": 1, "scenario": "ALL", "step_text": "[DRAFT PENDING — will follow the Code Red pattern once Red is approved]", "is_critical": ""}, {"code_id": "BLACK", "role": "Parent", "step_no": 1, "scenario": "ALL", "step_text": "In a Code Black, your child is being moved to interior rooms away from windows. They are being protected from debris and secondary blasts.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Parent", "step_no": 2, "scenario": "ALL", "step_text": "Do NOT drive to campus. Roads may be closed; emergency vehicles need access.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Parent", "step_no": 3, "scenario": "ALL", "step_text": "Wait for Admin/Comms (Ms. Arooj Baig) to issue reunification details once authorities confirm it is safe.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Parent", "step_no": 4, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "BLACK", "role": "Parent", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "BLACK", "role": "Visitor", "step_no": 1, "scenario": "ALL", "step_text": "Move away from windows immediately. Drop and cover.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Visitor", "step_no": 2, "scenario": "ALL", "step_text": "Follow staff to interior rooms. Remain until authorities release the campus.", "is_critical": "YES"}, {"code_id": "BLACK", "role": "Visitor", "step_no": 3, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "BLACK", "role": "Visitor", "step_no": 4, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "BLACK", "role": "Visitor", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}], "BLUE": [{"code_id": "BLUE", "role": "Student", "step_no": 1, "scenario": "ALL", "step_text": "If someone collapses, is bleeding heavily, is choking, or is not breathing — get a staff member immediately.", "is_critical": "YES"}, {"code_id": "BLUE", "role": "Student", "step_no": 2, "scenario": "ALL", "step_text": "Do NOT move the person unless they are in immediate danger (e.g. fire).", "is_critical": "YES"}, {"code_id": "BLUE", "role": "Student", "step_no": 3, "scenario": "ALL", "step_text": "If you have first aid training, help while a staff member calls 998 (Ambulance).", "is_critical": ""}, {"code_id": "BLUE", "role": "Student", "step_no": 4, "scenario": "ALL", "step_text": "Stay back and give space. Do not crowd the person or take photos/videos.", "is_critical": "YES"}, {"code_id": "BLUE", "role": "Student", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "BLUE", "role": "Staff", "step_no": 1, "scenario": "ALL", "step_text": "Call 998 (Ambulance) immediately. State: 'Medical emergency at Bath Spa University, Block D, RAKEZ Academic Zone 3, Al Dhait South, Ras Al Khaimah.'", "is_critical": "YES"}, {"code_id": "BLUE", "role": "Staff", "step_no": 2, "scenario": "ALL", "step_text": "Simultaneously call H&S Officer Mr. Muhammad Imran Khan (+971 55 751 4396). He will activate the Medical Team.", "is_critical": "YES"}, {"code_id": "BLUE", "role": "Staff", "step_no": 3, "scenario": "ALL", "step_text": "The Medical Team (first aid / CPR / AED trained) will take over on-site response. Your job until they arrive is: keep the patient calm, keep bystanders back.", "is_critical": "YES"}, {"code_id": "BLUE", "role": "Staff", "step_no": 4, "scenario": "ALL", "step_text": "If you have first aid training and the Medical Team is more than 2 minutes away, begin first aid / CPR. AED location: [TO BE FILLED].", "is_critical": "YES"}, {"code_id": "BLUE", "role": "Staff", "step_no": 5, "scenario": "ALL", "step_text": "Send a student or colleague to guide the ambulance from the main gate to the incident location.", "is_critical": "YES"}, {"code_id": "BLUE", "role": "Staff", "step_no": 6, "scenario": "ALL", "step_text": "Keep bystanders back. Protect the patient's privacy — no photos.", "is_critical": "YES"}, {"code_id": "BLUE", "role": "Staff", "step_no": 7, "scenario": "ALL", "step_text": "Notify the Campus Director. If the patient is a student, Admin/Comms will contact the parents.", "is_critical": "YES"}, {"code_id": "BLUE", "role": "Wing Leader", "step_no": 1, "scenario": "ALL", "step_text": "On receiving the Code Blue call, go to the location and assist the staff member until emergency services arrive.", "is_critical": "YES"}, {"code_id": "BLUE", "role": "Wing Leader", "step_no": 2, "scenario": "ALL", "step_text": "Clear a path from the main gate to the incident for the ambulance.", "is_critical": "YES"}, {"code_id": "BLUE", "role": "Wing Leader", "step_no": 3, "scenario": "ALL", "step_text": "Keep other students in their classrooms — do not allow gathering at the incident site.", "is_critical": "YES"}, {"code_id": "BLUE", "role": "Wing Leader", "step_no": 4, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "BLUE", "role": "Wing Leader", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "BLUE", "role": "Action Team", "step_no": 1, "scenario": "ALL", "step_text": "[DRAFT PENDING — will follow the Code Red pattern once Red is approved]", "is_critical": ""}, {"code_id": "BLUE", "role": "Medical Team", "step_no": 1, "scenario": "ALL", "step_text": "[DRAFT PENDING — will follow the Code Red pattern once Red is approved]", "is_critical": ""}, {"code_id": "BLUE", "role": "Parent", "step_no": 1, "scenario": "ALL", "step_text": "If your child is involved in a medical emergency, Admin/Comms (Ms. Arooj Baig, +971 50 928 5490) will contact you directly.", "is_critical": "YES"}, {"code_id": "BLUE", "role": "Parent", "step_no": 2, "scenario": "ALL", "step_text": "You will be informed which hospital your child is being transported to and given guidance on joining them.", "is_critical": "YES"}, {"code_id": "BLUE", "role": "Parent", "step_no": 3, "scenario": "ALL", "step_text": "Do NOT come to campus unless specifically instructed. The ambulance needs unobstructed access.", "is_critical": "YES"}, {"code_id": "BLUE", "role": "Parent", "step_no": 4, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "BLUE", "role": "Parent", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "BLUE", "role": "Visitor", "step_no": 1, "scenario": "ALL", "step_text": "Alert the nearest staff member — do not attempt first aid unless you are trained and the staff member is absent.", "is_critical": "YES"}, {"code_id": "BLUE", "role": "Visitor", "step_no": 2, "scenario": "ALL", "step_text": "Move away from the patient to give space for first aiders and ambulance crew.", "is_critical": "YES"}, {"code_id": "BLUE", "role": "Visitor", "step_no": 3, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "BLUE", "role": "Visitor", "step_no": 4, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "BLUE", "role": "Visitor", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}], "PURPLE": [{"code_id": "PURPLE", "role": "Student", "step_no": 1, "scenario": "ALL", "step_text": "If a classmate is missing at an assembly area, tell your lecturer immediately — do NOT go looking yourself.", "is_critical": "YES"}, {"code_id": "PURPLE", "role": "Student", "step_no": 2, "scenario": "ALL", "step_text": "Give the lecturer: the person's name, where you last saw them, and what they were wearing.", "is_critical": "YES"}, {"code_id": "PURPLE", "role": "Student", "step_no": 3, "scenario": "ALL", "step_text": "Stay at the assembly area. Do not leave the group even to help search.", "is_critical": "YES"}, {"code_id": "PURPLE", "role": "Student", "step_no": 4, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "PURPLE", "role": "Student", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "PURPLE", "role": "Staff", "step_no": 1, "scenario": "ALL", "step_text": "If a student is missing during an evacuation or routine headcount, report IMMEDIATELY to your Wing Leader.", "is_critical": "YES"}, {"code_id": "PURPLE", "role": "Staff", "step_no": 2, "scenario": "ALL", "step_text": "Provide: name, ID number, last known location, time last seen, what they were wearing, any medical conditions.", "is_critical": "YES"}, {"code_id": "PURPLE", "role": "Staff", "step_no": 3, "scenario": "ALL", "step_text": "Do NOT leave your class group to search — this creates a second missing-person problem.", "is_critical": "YES"}, {"code_id": "PURPLE", "role": "Staff", "step_no": 4, "scenario": "ALL", "step_text": "Check classroom attendance records and LMS sign-in logs to confirm the student was on campus today.", "is_critical": ""}, {"code_id": "PURPLE", "role": "Staff", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "PURPLE", "role": "Wing Leader", "step_no": 1, "scenario": "ALL", "step_text": "Immediately report missing person to Campus Director with all available details.", "is_critical": "YES"}, {"code_id": "PURPLE", "role": "Wing Leader", "step_no": 2, "scenario": "ALL", "step_text": "Organise a controlled search of your wing — toilets, stairwells, store rooms, labs. Do NOT let other students wander.", "is_critical": "YES"}, {"code_id": "PURPLE", "role": "Wing Leader", "step_no": 3, "scenario": "ALL", "step_text": "Check CCTV review priority areas with Operations Manager.", "is_critical": ""}, {"code_id": "PURPLE", "role": "Wing Leader", "step_no": 4, "scenario": "ALL", "step_text": "If not found within 10 minutes, Campus Director will escalate to Police (999).", "is_critical": "YES"}, {"code_id": "PURPLE", "role": "Wing Leader", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "PURPLE", "role": "Action Team", "step_no": 1, "scenario": "ALL", "step_text": "[DRAFT PENDING — will follow the Code Red pattern once Red is approved]", "is_critical": ""}, {"code_id": "PURPLE", "role": "Medical Team", "step_no": 1, "scenario": "ALL", "step_text": "[DRAFT PENDING — will follow the Code Red pattern once Red is approved]", "is_critical": ""}, {"code_id": "PURPLE", "role": "Parent", "step_no": 1, "scenario": "ALL", "step_text": "If you are contacted about a missing-person situation, stay calm. Most are resolved quickly — often the student is in a toilet, library, or returned home without signing out.", "is_critical": ""}, {"code_id": "PURPLE", "role": "Parent", "step_no": 2, "scenario": "ALL", "step_text": "Provide any useful information: expected movements, phone number, friends they may contact, any existing concerns.", "is_critical": "YES"}, {"code_id": "PURPLE", "role": "Parent", "step_no": 3, "scenario": "ALL", "step_text": "Do not come to campus until Admin/Comms confirms it's appropriate — adds search-and-rescue workload.", "is_critical": "YES"}, {"code_id": "PURPLE", "role": "Parent", "step_no": 4, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "PURPLE", "role": "Parent", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "PURPLE", "role": "Visitor", "step_no": 1, "scenario": "ALL", "step_text": "If you notice a student unaccompanied in an unusual area, report to the nearest staff member — do not engage the student yourself.", "is_critical": "YES"}, {"code_id": "PURPLE", "role": "Visitor", "step_no": 2, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "PURPLE", "role": "Visitor", "step_no": 3, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "PURPLE", "role": "Visitor", "step_no": 4, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "PURPLE", "role": "Visitor", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}], "GREEN": [{"code_id": "GREEN", "role": "Student", "step_no": 1, "scenario": "ALL", "step_text": "When you hear 'Code Green — All Clear' from the Campus Director, the emergency is over.", "is_critical": "YES"}, {"code_id": "GREEN", "role": "Student", "step_no": 2, "scenario": "ALL", "step_text": "Wait for your lecturer's instructions. You may be asked to return to class, go home, or wait for parents depending on the situation.", "is_critical": "YES"}, {"code_id": "GREEN", "role": "Student", "step_no": 3, "scenario": "ALL", "step_text": "If you feel unwell, anxious, or need to speak to someone — tell a staff member. Support will be arranged.", "is_critical": ""}, {"code_id": "GREEN", "role": "Student", "step_no": 4, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "GREEN", "role": "Student", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "GREEN", "role": "Staff", "step_no": 1, "scenario": "ALL", "step_text": "Only the Campus Director (or a delegated authority) gives Code Green. Do not announce it yourself.", "is_critical": "YES"}, {"code_id": "GREEN", "role": "Staff", "step_no": 2, "scenario": "ALL", "step_text": "Do a final headcount and confirm all students are accounted for before releasing them back to classes.", "is_critical": "YES"}, {"code_id": "GREEN", "role": "Staff", "step_no": 3, "scenario": "ALL", "step_text": "Note any students who appear distressed — flag to H&S Officer for follow-up support.", "is_critical": ""}, {"code_id": "GREEN", "role": "Staff", "step_no": 4, "scenario": "ALL", "step_text": "If the incident requires a report, file your observations via the Incident Report Template within 24 hours.", "is_critical": "YES"}, {"code_id": "GREEN", "role": "Staff", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "GREEN", "role": "Wing Leader", "step_no": 1, "scenario": "ALL", "step_text": "Do a final sweep of your wing. Confirm all rooms are clear of incident debris and re-secured.", "is_critical": "YES"}, {"code_id": "GREEN", "role": "Wing Leader", "step_no": 2, "scenario": "ALL", "step_text": "Report wing status (clear, damaged, requires repair) to Operations Manager.", "is_critical": "YES"}, {"code_id": "GREEN", "role": "Wing Leader", "step_no": 3, "scenario": "ALL", "step_text": "Attend the post-incident ERT debrief within 24 hours.", "is_critical": "YES"}, {"code_id": "GREEN", "role": "Wing Leader", "step_no": 4, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "GREEN", "role": "Wing Leader", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "GREEN", "role": "Action Team", "step_no": 1, "scenario": "ALL", "step_text": "[DRAFT PENDING — will follow the Code Red pattern once Red is approved]", "is_critical": ""}, {"code_id": "GREEN", "role": "Medical Team", "step_no": 1, "scenario": "ALL", "step_text": "[DRAFT PENDING — will follow the Code Red pattern once Red is approved]", "is_critical": ""}, {"code_id": "GREEN", "role": "Parent", "step_no": 1, "scenario": "ALL", "step_text": "You will receive an All Clear notification via SMS/email/WhatsApp from BSU-RAK.", "is_critical": "YES"}, {"code_id": "GREEN", "role": "Parent", "step_no": 2, "scenario": "ALL", "step_text": "If the incident requires reunification, the notification will tell you when and where to collect your child. Bring photo ID.", "is_critical": "YES"}, {"code_id": "GREEN", "role": "Parent", "step_no": 3, "scenario": "ALL", "step_text": "If your child appears distressed in the hours/days following, please contact Ms. Arooj Baig (+971 50 928 5490) for counselling support.", "is_critical": ""}, {"code_id": "GREEN", "role": "Parent", "step_no": 4, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "GREEN", "role": "Parent", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "GREEN", "role": "Visitor", "step_no": 1, "scenario": "ALL", "step_text": "You will be released once the Campus Director confirms All Clear.", "is_critical": "YES"}, {"code_id": "GREEN", "role": "Visitor", "step_no": 2, "scenario": "ALL", "step_text": "Please complete an incident witness form if requested before leaving.", "is_critical": ""}, {"code_id": "GREEN", "role": "Visitor", "step_no": 3, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "GREEN", "role": "Visitor", "step_no": 4, "scenario": "ALL", "step_text": "", "is_critical": ""}, {"code_id": "GREEN", "role": "Visitor", "step_no": 5, "scenario": "ALL", "step_text": "", "is_critical": ""}]}};
+window.PORTAL_DATA = FALLBACK_DATA;
+
+async function loadLiveData() {
+  if (!PORTAL_ENDPOINT) throw new Error("no endpoint configured");
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10000);
+  try {
+    const r = await fetch(PORTAL_ENDPOINT, {
+      signal: controller.signal,
+      redirect: "follow",
+    });
+    if (!r.ok) throw new Error("bad status " + r.status);
+    const data = await r.json();
+    if (!data.codes || data.codes.length === 0) throw new Error("empty payload");
+    return data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// ========== UTILITIES ==========
+const esc = (s) => String(s == null ? '' : s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;');
+
+function setCodeTheme(code) {
+  const root = document.documentElement;
+  if (!code) {
+    root.style.setProperty('--code-color', 'var(--bsu)');
+    root.style.setProperty('--code-soft', 'var(--bsu-glow)');
+    return;
+  }
+  root.style.setProperty('--code-color', code.color_hex);
+  // Create a soft tint from hex
+  const hex = code.color_hex.replace('#','');
+  const r = parseInt(hex.substr(0,2),16);
+  const g = parseInt(hex.substr(2,2),16);
+  const b = parseInt(hex.substr(4,2),16);
+  root.style.setProperty('--code-soft', `rgba(${r},${g},${b},0.10)`);
+}
+
+function route(view, ...args) { router(view, ...args); }
+
+function router(view, ...args) {
+  const app = document.getElementById('app');
+  const backBtn = document.getElementById('backBtn');
+  backBtn.classList.toggle('show', view !== 'home');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (view === 'home') { setCodeTheme(null); app.innerHTML = renderHome(); }
+  else if (view === 'code') { app.innerHTML = renderCode(args[0], args[1] || null); }
+  else if (view === 'ert')  { setCodeTheme(null); app.innerHTML = renderERT(); }
+  else if (view === 'maps') { setCodeTheme(null); app.innerHTML = renderMaps(); }
+  else if (view === 'alert') { setCodeTheme(null); app.innerHTML = renderAlertProtocol(); }
+}
+
+// ========== VIEWS ==========
+
+function renderHome() {
+  const d = window.PORTAL_DATA;
+  const codes = [...d.codes].sort((a,b) => a.tile_order - b.tile_order);
+  const campusName = d.settings.campus_short || 'BSU-RAK';
+
+  return `
+    <div class="view">
+      <div class="home__hero">
+        <div class="eyebrow">${esc(d.settings.policy_ref || '')} · Plan v${esc(d.settings.plan_version || '')}</div>
+        <h1>Emergency <em>Protocol</em> Portal</h1>
+        <p>Step-by-step guidance for every emergency code at ${esc(d.settings.campus_name || campusName)}. Works on mobile, tablet, and desktop. Use as reference, for drill preparation, or during an incident.</p>
+      </div>
+
+      <div class="section-label">Who & Where</div>
+      <div class="utility-row">
+        <button class="util-card" onclick="route('ert')">
+          <span class="util-card__label">Team</span>
+          <span class="util-card__title">Emergency Response Team</span>
+          <span class="util-card__desc">Campus Director · Wing Leaders · Action Team · Medical Team · Welfare · SoD Buddies</span>
+        </button>
+        <button class="util-card" onclick="route('maps')">
+          <span class="util-card__label">Plan</span>
+          <span class="util-card__title">Evacuation Plan</span>
+          <span class="util-card__desc">Block D — 4 wings, 3 doors, 2 assembly points</span>
+        </button>
+        <button class="util-card" onclick="route('alert')">
+          <span class="util-card__label">Protocol</span>
+          <span class="util-card__title">Alert Chain</span>
+          <span class="util-card__desc">Morning readiness → WhatsApp alert → response → All Clear → debrief</span>
+        </button>
+      </div>
+
+      <div class="section-label">Emergency Codes — tap one</div>
+      <div class="tiles">
+        ${codes.map(c => {
+          const code = c.code_id;
+          const hex = c.color_hex;
+          const fg  = (['YELLOW'].includes(code)) ? '#1F1F1F' : '#FFFFFF';
+          return `
+            <button class="tile"
+                    onclick="route('code', '${esc(code)}')"
+                    style="--tile-bg:${esc(hex)}; --tile-fg:${fg};">
+              <span class="tile__code">Code ${esc(c.color_name)}</span>
+              <span class="tile__name">${esc(c.short_label)}</span>
+              <span class="tile__sub">${esc(c.policy_ref || '')}</span>
+              <span class="tile__arrow">→</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderCode(codeId, preselectedRole) {
+  const d = window.PORTAL_DATA;
+  const code = d.codes.find(c => c.code_id === codeId);
+  if (!code) return `<div class="view"><div class="empty-state">Unknown code.</div></div>`;
+  setCodeTheme(code);
+
+  const steps = (d.steps[codeId] || []).filter(s => s.step_text && !String(s.step_text).includes('DRAFT PENDING'));
+  const isEvacCode = ['RED', 'BLACK'].includes(codeId);
+  const hasContent = steps.length > 0;
+
+  // Pick default role
+  const roles = [...new Set(steps.map(s => s.role))];
+  const roleOrder = ['Student', 'Staff', 'Wing Leader', 'Action Team', 'Medical Team', 'Parent', 'Visitor'];
+  roles.sort((a,b) => roleOrder.indexOf(a) - roleOrder.indexOf(b));
+  const currentRole = preselectedRole || roles[0] || 'Student';
+
+  const roleSteps = steps.filter(s => s.role === currentRole);
+  // Group by scenario
+  const scenarioOrder = ['ALL', 'IN_CLASS', 'OUT_OF_CLASS', 'ON_CAMPUS', 'OFF_CAMPUS', 'AT_HOME', 'ARRIVING', 'POST'];
+  const scenarioLabel = {
+    'ALL':          '',
+    'IN_CLASS':     'If you are in a class',
+    'OUT_OF_CLASS': 'If you are outside a class',
+    'ON_CAMPUS':    'If you are elsewhere on campus',
+    'OFF_CAMPUS':   'If you are off campus',
+    'AT_HOME':      'If you are at home',
+    'ARRIVING':     'If you are arriving',
+    'POST':         'After the incident',
+  };
+  const scenarios = [...new Set(roleSteps.map(s => s.scenario || 'ALL'))];
+  scenarios.sort((a,b) => scenarioOrder.indexOf(a) - scenarioOrder.indexOf(b));
+
+  // Group steps
+  let stepsHtml = '';
+  for (const sc of scenarios) {
+    const group = roleSteps.filter(s => (s.scenario || 'ALL') === sc);
+    if (group.length === 0) continue;
+    if (sc !== 'ALL' || scenarios.length > 1) {
+      const label = scenarioLabel[sc] || sc;
+      if (label) stepsHtml += `<div class="scenario-header">${esc(label)}</div>`;
+    }
+    for (const s of group) {
+      const isCrit = String(s.is_critical || '').toUpperCase() === 'YES';
+      stepsHtml += `
+        <div class="step ${isCrit ? 'step--critical' : ''}">
+          <div class="step__num">${esc(s.step_no)}.</div>
+          <div class="step__text">${esc(s.step_text)}${isCrit ? '<span class="step__tag">Critical</span>' : ''}</div>
+        </div>
+      `;
+    }
+  }
+
+  const wavesHtml = isEvacCode ? `
+    <div class="waves">
+      <div class="wave wave--spec">
+        <div class="wave__tag">Special Deployment</div>
+        <div class="wave__title">Immediate, designated positions</div>
+        <div class="wave__body">ERT · Wing Leaders · Action Team · Medical Team · SoD Buddies.<br>They move to posts, not to exits.</div>
+      </div>
+      <div class="wave wave--w1">
+        <div class="wave__tag">Wave 1 — self-evacuation</div>
+        <div class="wave__title">Immediate, no instruction needed</div>
+        <div class="wave__body">Non-duty staff + students out of class.<br>Nearest available exit. Phone only — leave everything.</div>
+      </div>
+      <div class="wave wave--w2">
+        <div class="wave__tag">Wave 2 — coordinated</div>
+        <div class="wave__title">Class-by-class</div>
+        <div class="wave__body">Teaching staff + their students.<br>Wait for Wing Leader · wing-assigned exit · closest-class-first.</div>
+      </div>
+    </div>
+  ` : '';
+
+  return `
+    <div class="view">
+      <div class="code-hero">
+        <div class="code-hero__badge">Code ${esc(code.color_name)} · ${esc(code.policy_ref)}</div>
+        <h2>${esc(code.short_label)}</h2>
+        <p>${esc(code.long_label)}</p>
+      </div>
+
+      ${wavesHtml}
+
+      ${hasContent ? `
+        <p class="role-intro">Tap your role. If you are on the ERT or one of the specialist teams, tap that team directly — don't tap Staff.</p>
+        <div class="roles">
+          ${roles.map(r => `
+            <button class="role-chip ${r === currentRole ? 'active' : ''}"
+                    onclick="route('code', '${esc(codeId)}', '${esc(r)}')">${esc(r)}</button>
+          `).join('')}
+        </div>
+
+        <div class="steps">${stepsHtml || '<div class="empty-state">No steps defined for this role yet.</div>'}</div>
+      ` : `
+        <div class="empty-state">
+          <b>Draft pending.</b><br>
+          Code ${esc(code.color_name)} steps will follow the Code Red pattern once Red is approved and propagated.
+        </div>
+      `}
+    </div>
+  `;
+}
+
+function renderERT() {
+  const d = window.PORTAL_DATA;
+
+  // Split ERT into primaries and alternates
+  const primaries = d.ert.filter(p => String(p.is_primary).toUpperCase() === 'YES');
+  const alternates = d.ert.filter(p => String(p.is_primary).toUpperCase() !== 'YES');
+
+  const personCard = (p, isAlt = false) => {
+    const vacant = !p.name;
+    return `
+      <div class="person ${isAlt ? 'alt' : ''} ${vacant ? 'person--vacant' : ''}">
+        <div class="person__tag">${esc(p.position)}${vacant ? '<span class="vacancy-flag">Needs person</span>' : ''}</div>
+        <div class="person__name">${esc(p.name || 'Not yet assigned')}</div>
+        <div class="person__role">${esc(p.role_in_emergency)}</div>
+        ${(p.mobile || p.email) ? `
+          <div class="person__contact">
+            ${p.mobile ? `<a href="tel:${esc(String(p.mobile).replace(/\s/g,''))}">${esc(p.mobile)}</a>` : ''}
+            ${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ''}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  };
+
+  const teamCard = (m) => {
+    const vacant = !m.name;
+    return `
+      <div class="person ${vacant ? 'person--vacant' : ''}">
+        <div class="person__tag">${esc(m.slot_id || '')} · ${esc(m.role_in_team || '')}${vacant ? '<span class="vacancy-flag">Needs person</span>' : ''}</div>
+        <div class="person__name">${esc(m.name || 'Not yet assigned')}</div>
+        ${m.certifications ? `<div class="person__role">${esc(m.certifications)}</div>` : ''}
+        ${(m.mobile || m.email) ? `
+          <div class="person__contact">
+            ${m.mobile ? `<a href="tel:${esc(String(m.mobile).replace(/\s/g,''))}">${esc(m.mobile)}</a>` : ''}
+            ${m.email ? `<a href="mailto:${esc(m.email)}">${esc(m.email)}</a>` : ''}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  };
+
+  const wingCard = (w) => `
+    <div class="wing-card">
+      <div class="wing-card__head">
+        <span class="wing-card__id ${String(w.is_deputy).toUpperCase() === 'YES' ? 'dep' : ''}">${esc(w.wing_id)}</span>
+        <span class="wing-card__name">${esc(w.wing_name)}</span>
+      </div>
+      <div class="wing-card__exit">Exit: <b>${esc(w.assigned_exit || '—')}</b></div>
+      ${w.rooms_covered ? `<div class="wing-card__rooms">${esc(w.rooms_covered)}</div>` : ''}
+      ${w.leader_name ? `
+        <div class="person__contact">
+          <span style="font-size:12px;color:var(--ink-muted);align-self:center;margin-right:4px">${esc(w.leader_name)}</span>
+          ${w.leader_mobile ? `<a href="tel:${esc(String(w.leader_mobile).replace(/\s/g,''))}">${esc(w.leader_mobile)}</a>` : ''}
+          ${w.leader_email ? `<a href="mailto:${esc(w.leader_email)}">Email</a>` : ''}
+        </div>
+      ` : '<div class="wing-card__rooms" style="color:#C9A227"><b>Wing leader not yet assigned</b></div>'}
+    </div>
+  `;
+
+  return `
+    <div class="view">
+      <div class="ert-intro">
+        <h2>Emergency Response Team</h2>
+        <p>The BSU-RAK ERT is structured in three layers: Command (10 roles with alternates), operational teams (Wings, Action, Medical, Welfare), and per-student SoD Buddies. During an incident, everyone on this page has a specific, pre-assigned duty.</p>
+      </div>
+
+      <div class="section-label">Command — Primaries</div>
+      <div class="person-grid">
+        ${primaries.map(p => personCard(p, false)).join('')}
+      </div>
+
+      <div class="section-label">Command — Alternates</div>
+      <div class="person-grid">
+        ${alternates.map(p => personCard(p, true)).join('')}
+      </div>
+
+      <div class="team-group">
+        <div class="team-group__header">
+          <h3 class="team-group__title">Wing Leaders</h3>
+          <span class="team-group__meta">4 wings · 2 pooled deputies · simultaneous non-crossing evacuation</span>
+        </div>
+        <div class="person-grid">
+          ${d.wings.map(w => wingCard(w)).join('')}
+        </div>
+      </div>
+
+      <div class="team-group">
+        <div class="team-group__header">
+          <h3 class="team-group__title">Action Team</h3>
+          <span class="team-group__meta">Fire / hazmat response · activates on Red, Orange, Black</span>
+        </div>
+        <div class="person-grid">
+          ${d.action_team.map(teamCard).join('')}
+        </div>
+      </div>
+
+      <div class="team-group">
+        <div class="team-group__header">
+          <h3 class="team-group__title">Medical Team</h3>
+          <span class="team-group__meta">First aid · CPR · AED · activates on Blue, Red, Black</span>
+        </div>
+        <div class="person-grid">
+          ${d.medical_team.map(teamCard).join('')}
+        </div>
+      </div>
+
+      <div class="team-group">
+        <div class="team-group__header">
+          <h3 class="team-group__title">Welfare Team</h3>
+          <span class="team-group__meta">Post-incident psychological first aid</span>
+        </div>
+        <div class="person-grid">
+          ${d.welfare_team.map(teamCard).join('')}
+        </div>
+      </div>
+
+      <div class="team-group">
+        <div class="team-group__header">
+          <h3 class="team-group__title">SoD Buddies</h3>
+          <span class="team-group__meta">Dedicated on-campus staff per Student of Determination</span>
+        </div>
+        <div class="person-grid">
+          ${d.sod_buddies.filter(s => s.student_name && !String(s.student_name).includes('Empty slot')).map(s => `
+            <div class="person">
+              <div class="person__tag">${esc(s.student_id)} · ${esc(s.current_wing || 'Wing TBD')}</div>
+              <div class="person__name">${esc(s.student_name)}</div>
+              <div class="person__role">${esc(s.condition_summary)}</div>
+              <div class="person__role" style="margin-top:6px"><b>Campus buddy:</b> ${esc(s.primary_buddy_name || '<em>not assigned</em>')} · Backup: ${esc(s.backup_buddy_name || '<em>not assigned</em>')}</div>
+            </div>
+          `).join('') || '<div class="empty-state">No current SoD students assigned. <br>Up to 5 slots available in the data sheet.</div>'}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderMaps() {
+  return `
+    <div class="view">
+      <div class="ert-intro">
+        <h2>Evacuation Plan</h2>
+        <p>Block D layout — all 4 wings (GR, GL, FR, FL), the 3 exit doors, and the 2 primary assembly points.</p>
+      </div>
+      <div class="empty-state">
+        <b>Follow the exit plan displayed in the classrooms, and as instructed by the Tutors &amp; Wing Leaders.</b>
+      </div>
+
+      <div class="section-label">How evacuation works</div>
+      <div class="person-grid">
+        <div class="wing-card">
+          <div class="wing-card__head">
+            <span class="wing-card__id" style="background:#7C0A3A">FLOW</span>
+            <span class="wing-card__name">Both floors evacuate at the same time</span>
+          </div>
+          <div class="wing-card__rooms">
+            Paths are designed so the ground and first floors do <b>NOT cross each other</b>.
+            Ground-floor wings (GR, GL) exit through the <b>rear</b> — Door 3 (Cafeteria) and Door 2 (Seminar Hall) — into the <b>Sports Area</b>.
+            First-floor wings (FR, FL) come down the main staircase and exit through <b>Door 1 (Main Entrance)</b> to the area outside Block D.
+            On the stairs, FR keeps to the <b>right</b> side and FL keeps to the <b>left</b>.
+          </div>
+        </div>
+        <div class="wing-card">
+          <div class="wing-card__head">
+            <span class="wing-card__id" style="background:#DC2626">CONDUCT</span>
+            <span class="wing-card__name">Walk in a line. Do not run.</span>
+          </div>
+          <div class="wing-card__rooms">
+            Move calmly in a <b>single file</b> behind your teacher or Wing Leader — never overtake, never push.
+            <b>Walk, do not run</b>; running causes falls and blocks the corridor behind you.
+            Keep <b>close to the corridor walls</b> so the centre stays clear for Civil Defence entering.
+            Leave everything behind except your phone (silent, in your pocket).
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label">Wing-to-exit mapping</div>
+      <div class="person-grid">
+        ${window.PORTAL_DATA.wings.filter(w => String(w.is_deputy).toUpperCase() !== 'YES').map(w => `
+          <div class="wing-card">
+            <div class="wing-card__head">
+              <span class="wing-card__id">${esc(w.wing_id)}</span>
+              <span class="wing-card__name">${esc(w.wing_name)}</span>
+            </div>
+            <div class="wing-card__exit">Exit: <b>${esc(w.assigned_exit || '—')}</b></div>
+            ${w.rooms_covered ? `<div class="wing-card__rooms">${esc(w.rooms_covered)}</div>` : ''}
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="section-label">Assembly areas</div>
+      <div class="person-grid">
+        ${window.PORTAL_DATA.assembly.map(a => `
+          <div class="wing-card">
+            <div class="wing-card__head">
+              <span class="wing-card__id" style="background:${a.type && a.type.startsWith('Primary') ? '#16A34A' : '#4B5563'}">${esc(a.area_id)}</span>
+              <span class="wing-card__name">${esc(a.area_name)}</span>
+            </div>
+            <div class="wing-card__exit"><b>${esc(a.type)}</b> · ${esc(a.assigned_wings || '')}</div>
+            <div class="wing-card__rooms">${esc(a.location_description)}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderAlertProtocol() {
+  const d = window.PORTAL_DATA;
+  const phases = [...new Set(d.alert_protocol.map(r => r.phase))];
+  const phaseColor = {
+    'DAILY READINESS':       '#2563EB',
+    'ALERT INITIATION':      '#DC2626',
+    'ERT ACTIVATION':        '#EA580C',
+    'PUBLIC ANNOUNCEMENT':   '#EA580C',
+    'EXTERNAL NOTIFICATION': '#EA580C',
+    'WING COORDINATION':     '#D97706',
+    'SoD ACTIVATION':        '#D97706',
+    'TEACHER ACTION':        '#D97706',
+    'GATE CONTROL':          '#D97706',
+    'DOCUMENTATION':         '#4B5563',
+    'PARENT COMMS':          '#D97706',
+    'ALL CLEAR':             '#16A34A',
+    'REUNIFICATION':         '#16A34A',
+    'POST-INCIDENT':         '#16A34A',
+    'RAK DOK REPORTING':     '#4B5563',
+    'DEBRIEF':               '#4B5563',
+  };
+
+  return `
+    <div class="view">
+      <div class="ert-intro">
+        <h2>Alert Protocol</h2>
+        <p>The end-to-end sequence applied to every code: daily readiness, WhatsApp-triggered alert, ERT activation, response, all clear, and post-incident reporting.</p>
+      </div>
+
+      <div class="steps">
+        ${phases.map(ph => {
+          const rows = d.alert_protocol.filter(r => r.phase === ph);
+          return `
+            <div class="scenario-header" style="color:${phaseColor[ph] || '#4B5563'};border-bottom-color:${phaseColor[ph] || '#4B5563'}">${esc(ph)}</div>
+            ${rows.map(r => `
+              <div class="step" style="border-left:3px solid ${phaseColor[ph] || '#4B5563'}">
+                <div class="step__num">${esc(r.step_no)}.</div>
+                <div class="step__text">
+                  ${esc(r.action)}
+                  <div style="margin-top:6px;font-size:12px;color:var(--ink-muted)">
+                    <b>Who:</b> ${esc(r.responsible)} · <b>Timing:</b> ${esc(r.timing)}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// ========== BOOT ==========
+async function boot() {
+  let isLive = false;
+  if (PORTAL_ENDPOINT) {
+    try {
+      const live = await loadLiveData();
+      window.PORTAL_DATA = live;
+      isLive = true;
+    } catch (e) {
+      console.warn("Live data unavailable — using bundled snapshot", e);
+    }
+  }
+  const s = window.PORTAL_DATA.settings;
+  document.getElementById('footerPurpose').textContent    = s.footer_purpose    || '';
+  document.getElementById('footerOverride').textContent   = s.footer_override   || '';
+  document.getElementById('footerCompliance').textContent = s.footer_compliance || '';
+  document.getElementById('footerCopyright').textContent  = s.footer_copyright  || '';
+  document.getElementById('footerVersion').textContent    = `Plan v${s.plan_version || '1.0'} · Reviewed ${s.last_reviewed || '—'}`;
+  const badge = document.getElementById('footerDataSource');
+  if (badge) {
+    if (isLive) {
+      badge.textContent = `Content source: Live Google Sheet · Last fetched ${new Date().toLocaleString()}`;
+    } else {
+      badge.textContent = '';
+      badge.style.display = 'none';
+    }
+  }
+  router('home');
+}
+boot();
+</script>
+</body>
+</html>
